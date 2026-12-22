@@ -1,0 +1,282 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340" role="img" aria-label="Capa em quadrinhos com animação ASCII de juninhotester007">
+  <defs>
+    <!-- Halftone dot pattern (dark comic texture) -->
+    <pattern id="halftone-dark" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.4" fill="#1E293B" opacity="0.65" />
+    </pattern>
+    <pattern id="halftone-accent" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.6" fill="#38BDF8" opacity="0.14" />
+    </pattern>
+
+    <!-- Gradients -->
+    <linearGradient id="bg-right" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="55%" stop-color="#172554" />
+      <stop offset="100%" stop-color="#1E1B4B" />
+    </linearGradient>
+    <linearGradient id="bg-left" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#111827" />
+      <stop offset="100%" stop-color="#090D16" />
+    </linearGradient>
+
+    <clipPath id="clip-right">
+      <rect x="328" y="54" width="558" height="272" rx="4" />
+    </clipPath>
+    <clipPath id="clip-left">
+      <rect x="14" y="54" width="302" height="272" rx="4" />
+    </clipPath>
+  </defs>
+
+  <style>
+    .mono {
+      font-family: 'Fira Code', 'JetBrains Mono', 'Cascadia Code', 'Courier New', monospace;
+    }
+    .comic-title {
+      font-family: 'Impact', 'Arial Black', 'Trebuchet MS', sans-serif;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+    .comic-label {
+      font-family: 'Arial Black', 'Trebuchet MS', sans-serif;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    /* 4-frame ASCII animation (2.4s loop, 0.6s per frame) */
+    @keyframes f1 {
+      0%, 24.9% { opacity: 1; }
+      25%, 100% { opacity: 0; }
+    }
+    @keyframes f2 {
+      0%, 24.9% { opacity: 0; }
+      25%, 49.9% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @keyframes f3 {
+      0%, 49.9% { opacity: 0; }
+      50%, 74.9% { opacity: 1; }
+      75%, 100% { opacity: 0; }
+    }
+    @keyframes f4 {
+      0%, 74.9% { opacity: 0; }
+      75%, 100% { opacity: 1; }
+    }
+
+    .ascii-f1 { animation: f1 2.4s steps(1, end) infinite; }
+    .ascii-f2 { animation: f2 2.4s steps(1, end) infinite; opacity: 0; }
+    .ascii-f3 { animation: f3 2.4s steps(1, end) infinite; opacity: 0; }
+    .ascii-f4 { animation: f4 2.4s steps(1, end) infinite; opacity: 0; }
+
+    /* 3-frame speech bubble rotation (12s loop) */
+    @keyframes bubble1 {
+      0%, 31% { opacity: 1; }
+      33.3%, 100% { opacity: 0; }
+    }
+    @keyframes bubble2 {
+      0%, 33.2% { opacity: 0; }
+      33.3%, 64.5% { opacity: 1; }
+      66.6%, 100% { opacity: 0; }
+    }
+    @keyframes bubble3 {
+      0%, 66.5% { opacity: 0; }
+      66.6%, 98% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    .b1 { animation: bubble1 12s linear infinite; }
+    .b2 { animation: bubble2 12s linear infinite; opacity: 0; }
+    .b3 { animation: bubble3 12s linear infinite; opacity: 0; }
+
+    /* Blinking terminal cursor */
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .cursor { animation: blink 0.9s steps(1, end) infinite; }
+
+    /* Starburst comic bounce */
+    @keyframes pop {
+      0%, 100% { transform: scale(1) rotate(-6deg); }
+      50% { transform: scale(1.08) rotate(-2deg); }
+    }
+    .burst-anim {
+      transform-origin: 816px 212px;
+      animation: pop 1.8s ease-in-out infinite;
+    }
+
+    /* Twinkling ASCII stars */
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
+    .star-a { animation: twinkle 1.6s ease-in-out infinite; }
+    .star-b { animation: twinkle 2.1s ease-in-out 0.6s infinite; }
+
+    /* Subtle scanline shimmer */
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    .live-dot { animation: pulse-dot 1.4s ease-in-out infinite; }
+  </style>
+
+  <!-- Outer Comic Page Background -->
+  <rect x="0" y="0" width="900" height="340" rx="10" fill="#0B0F19" />
+  <rect x="4" y="4" width="892" height="332" rx="8" fill="none" stroke="#FACC15" stroke-width="3" />
+
+  <!-- Top Comic Issue Banner -->
+  <rect x="17" y="15" width="872" height="30" rx="2" fill="#000000" />
+  <rect x="14" y="12" width="872" height="30" rx="2" fill="#FACC15" stroke="#000000" stroke-width="3" />
+  <text x="26" y="32" class="mono" font-size="11.5" font-weight="700" fill="#0B0F19">★ EDIÇÃO #01 • LIVE CODE COMICS</text>
+  <text x="450" y="33" class="comic-label" font-size="14" fill="#0B0F19" text-anchor="middle">THE CODE CHRONICLES</text>
+  <text x="874" y="32" class="mono" font-size="11.5" font-weight="700" fill="#0B0F19" text-anchor="end">PÚBLICO + PRIVADO ★</text>
+
+  <!-- ==================== LEFT PANEL: ANIMATED ASCII CODER ==================== -->
+  <rect x="18" y="58" width="302" height="272" rx="4" fill="#000000" />
+  <rect x="14" y="54" width="302" height="272" rx="4" fill="url(#bg-left)" stroke="#000000" stroke-width="3.5" />
+  <rect x="16" y="56" width="298" height="268" rx="3" fill="url(#halftone-dark)" />
+
+  <!-- Subtle corner speed lines inside left panel -->
+  <g clip-path="url(#clip-left)" stroke="#38BDF8" stroke-width="1" opacity="0.16">
+    <line x1="14" y1="54" x2="72" y2="108" />
+    <line x1="316" y1="54" x2="258" y2="108" />
+    <line x1="14" y1="240" x2="62" y2="200" />
+    <line x1="316" y1="240" x2="268" y2="200" />
+  </g>
+
+  <!-- Top-left mini panel badge -->
+  <rect x="24" y="64" width="112" height="20" fill="#F43F5E" stroke="#000000" stroke-width="2" />
+  <text x="80" y="78" class="mono" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">QUADRO 01</text>
+
+  <!-- Animated ASCII Frame 1 -->
+  <g class="ascii-f1 mono" font-size="12.5" xml:space="preserve">
+    <text x="36" y="108" fill="#FACC15">       *        (  )   +</text>
+    <text x="36" y="125" fill="#FACC15">               )  (     </text>
+    <text x="36" y="142" fill="#38BDF8">  +-----------+  _[]_   </text>
+    <text x="36" y="159" fill="#38BDF8">  | &gt; {code}  | |    |] </text>
+    <text x="36" y="176" fill="#38BDF8">  | &gt; build_  | |____|  </text>
+    <text x="36" y="193" fill="#38BDF8">  +-----+-----+         </text>
+    <text x="36" y="210" fill="#E2E8F0">     __| |__     (\_/)  </text>
+    <text x="36" y="227" fill="#E2E8F0">    /  o_o  \   ( ^.^ ) </text>
+    <text x="36" y="244" fill="#94A3B8">   /[=======]\   / &gt;☕  </text>
+    <text x="36" y="261" fill="#F43F5E">  ===[#####]===  *CLACK*</text>
+  </g>
+
+  <!-- Animated ASCII Frame 2 -->
+  <g class="ascii-f2 mono" font-size="12.5" xml:space="preserve">
+    <text x="36" y="108" fill="#FACC15">    +           )  (   *</text>
+    <text x="36" y="125" fill="#FACC15">               (  )     </text>
+    <text x="36" y="142" fill="#38BDF8">  +-----------+  _[]_   </text>
+    <text x="36" y="159" fill="#38BDF8">  | &gt; &lt;UI /&gt;  | |    |] </text>
+    <text x="36" y="176" fill="#38BDF8">  | &gt; test... | |____|  </text>
+    <text x="36" y="193" fill="#38BDF8">  +-----+-----+         </text>
+    <text x="36" y="210" fill="#E2E8F0">     __| |__     (\_/)  </text>
+    <text x="36" y="227" fill="#E2E8F0">    /  o_o  \   ( o.o ) </text>
+    <text x="36" y="244" fill="#94A3B8">   /[==###==]\   / &gt;☕  </text>
+    <text x="36" y="261" fill="#FACC15">  ===[#####]===   *ZAP!*</text>
+  </g>
+
+  <!-- Animated ASCII Frame 3 -->
+  <g class="ascii-f3 mono" font-size="12.5" xml:space="preserve">
+    <text x="36" y="108" fill="#FACC15">        ·       (  )  ✦ </text>
+    <text x="36" y="125" fill="#FACC15">               ~  ~     </text>
+    <text x="36" y="142" fill="#38BDF8">  +-----------+  _[]_   </text>
+    <text x="36" y="159" fill="#34D399">  | &gt; fn() {} | |    |] </text>
+    <text x="36" y="176" fill="#34D399">  | &gt; PASS ✓  | |____|  </text>
+    <text x="36" y="193" fill="#38BDF8">  +-----+-----+         </text>
+    <text x="36" y="210" fill="#E2E8F0">     __| |__     (\_/)  </text>
+    <text x="36" y="227" fill="#E2E8F0">    /  ^_^  \   ( ^.^ ) </text>
+    <text x="36" y="244" fill="#94A3B8">   /[=======]\   / &gt;⚡  </text>
+    <text x="36" y="261" fill="#34D399">  ===[#####]===  *SHIP!*</text>
+  </g>
+
+  <!-- Animated ASCII Frame 4 -->
+  <g class="ascii-f4 mono" font-size="12.5" xml:space="preserve">
+    <text x="36" y="108" fill="#FACC15">      ✦         )  (  · </text>
+    <text x="36" y="125" fill="#FACC15">               (  )     </text>
+    <text x="36" y="142" fill="#38BDF8">  +-----------+  _[]_   </text>
+    <text x="36" y="159" fill="#C084FC">  | &gt; git push| |    |] </text>
+    <text x="36" y="176" fill="#C084FC">  | &gt; main ↑  | |____|  </text>
+    <text x="36" y="193" fill="#38BDF8">  +-----+-----+         </text>
+    <text x="36" y="210" fill="#E2E8F0">     __| |__     (\_/)  </text>
+    <text x="36" y="227" fill="#E2E8F0">    /  -_-  \   ( -.- ) </text>
+    <text x="36" y="244" fill="#94A3B8">   /[==###==]\   / &gt;☕  </text>
+    <text x="36" y="261" fill="#38BDF8">  ===[#####]===  *PUSH!*</text>
+  </g>
+
+  <!-- Comic Caption Box at Bottom of Left Panel -->
+  <rect x="27" y="285" width="282" height="30" fill="#000000" />
+  <rect x="24" y="282" width="282" height="30" fill="#FACC15" stroke="#000000" stroke-width="2.5" />
+  <text x="165" y="301" class="mono" font-size="11" font-weight="700" fill="#0B0F19" text-anchor="middle">NOITE ADENTRO... MAIS UM COMMIT!</text>
+
+  <!-- ==================== RIGHT PANEL: COMIC SPLASH & SPEECH BUBBLE ==================== -->
+  <rect x="332" y="58" width="558" height="272" rx="4" fill="#000000" />
+  <rect x="328" y="54" width="558" height="272" rx="4" fill="url(#bg-right)" stroke="#000000" stroke-width="3.5" />
+  <rect x="330" y="56" width="554" height="268" rx="3" fill="url(#halftone-accent)" />
+
+  <!-- Comic Action Speed Lines radiating from right -->
+  <g clip-path="url(#clip-right)" stroke="#38BDF8" stroke-width="1.2" opacity="0.16">
+    <line x1="886" y1="54" x2="660" y2="180" />
+    <line x1="886" y1="92" x2="680" y2="195" />
+    <line x1="886" y1="138" x2="700" y2="205" />
+    <line x1="886" y1="290" x2="690" y2="230" />
+    <line x1="886" y1="326" x2="665" y2="242" />
+    <line x1="328" y1="54" x2="430" y2="120" />
+    <line x1="328" y1="326" x2="420" y2="265" />
+  </g>
+
+  <!-- Floating ASCII Sparkles -->
+  <text x="840" y="84" class="mono star-a" font-size="14" fill="#FACC15">✦ *</text>
+  <text x="816" y="102" class="mono star-b" font-size="12" fill="#38BDF8">+ · ✦</text>
+
+  <!-- Comic Splash Title with Hard Ink Offset Shadow -->
+  <g transform="skewX(-6) translate(16, 0)">
+    <text x="358" y="114" class="comic-title" font-size="37" fill="#000000">JUNINHOTESTER007</text>
+    <text x="355" y="111" class="comic-title" font-size="37" fill="#F43F5E">JUNINHOTESTER007</text>
+    <text x="352" y="108" class="comic-title" font-size="37" fill="#FFFFFF" stroke="#000000" stroke-width="1.4">JUNINHOTESTER007</text>
+  </g>
+
+  <!-- ASCII Decorative Rule -->
+  <text x="352" y="133" class="mono" font-size="11.5" fill="#38BDF8" font-weight="700">╔═══════════════════════════════════════════════╗</text>
+
+  <!-- Speech Bubble Shadow -->
+  <path d="M 372 155 H 742 Q 756 155 756 169 V 237 Q 756 251 742 251 H 372 Q 358 251 358 237 V 214 L 336 206 L 358 194 V 169 Q 358 155 372 155 Z" fill="#000000" />
+  <!-- Speech Bubble Main -->
+  <path d="M 368 151 H 738 Q 752 151 752 165 V 233 Q 752 247 738 247 H 368 Q 354 247 354 233 V 210 L 332 202 L 354 190 V 165 Q 354 151 368 151 Z" fill="#FFFDF5" stroke="#000000" stroke-width="3.2" />
+
+  <!-- Animated Speech Bubble Text (3 rotating scenes) -->
+  <g class="b1 mono" font-size="13" font-weight="700" fill="#0F172A">
+    <text x="372" y="182">&gt; Construindo ideias em código todo dia!</text>
+    <text x="372" y="206" fill="#1D4ED8">&gt; Projetos públicos &amp; privados em ação.</text>
+    <text x="372" y="230" fill="#E11D48">&gt; status: criando algo novo<tspan class="cursor">_</tspan></text>
+  </g>
+  <g class="b2 mono" font-size="13" font-weight="700" fill="#0F172A">
+    <text x="372" y="182">&gt; Arsenal multi-stack sempre ativo:</text>
+    <text x="372" y="206" fill="#0369A1">&gt; TS • JS • Svelte • Rust • Kotlin • Go</text>
+    <text x="372" y="230" fill="#15803D">&gt; Web, Desktop, Mobile &amp; automações<tspan class="cursor">_</tspan></text>
+  </g>
+  <g class="b3 mono" font-size="13" font-weight="700" fill="#0F172A">
+    <text x="372" y="182">&gt; Cada commit é um novo quadrinho...</text>
+    <text x="372" y="206" fill="#7C3AED">&gt; Estatísticas vivas direto da API!</text>
+    <text x="372" y="230" fill="#0F172A">&gt; Atualização automática de 1 em 1h<tspan class="cursor">_</tspan></text>
+  </g>
+
+  <!-- Animated Comic Action Starburst -->
+  <g class="burst-anim">
+    <!-- Hard shadow -->
+    <polygon points="820,156 832,182 860,174 848,200 874,214 848,228 860,254 832,246 820,272 806,246 778,254 790,228 764,214 790,200 778,174 806,182" fill="#000000" />
+    <!-- Red outer burst -->
+    <polygon points="816,152 828,178 856,170 844,196 870,210 844,224 856,250 828,242 816,268 802,242 774,250 786,224 760,210 786,196 774,170 802,178" fill="#F43F5E" stroke="#000000" stroke-width="2.5" />
+    <!-- Yellow inner burst -->
+    <polygon points="816,164 825,184 846,178 837,198 857,210 837,222 846,242 825,236 816,256 805,236 784,242 793,222 773,210 793,198 784,178 805,184" fill="#FACC15" stroke="#000000" stroke-width="2" />
+    <text x="816" y="216" class="comic-title ascii-f1" font-size="16" fill="#0B0F19" text-anchor="middle">POW!</text>
+    <text x="816" y="216" class="comic-title ascii-f2" font-size="16" fill="#0B0F19" text-anchor="middle">ZAP!</text>
+    <text x="816" y="216" class="comic-title ascii-f3" font-size="15" fill="#0B0F19" text-anchor="middle">CODE!</text>
+    <text x="816" y="216" class="comic-title ascii-f4" font-size="15" fill="#0B0F19" text-anchor="middle">SHIP!</text>
+  </g>
+
+  <!-- Bottom Terminal Status Bar inside Right Panel -->
+  <rect x="352" y="282" width="514" height="30" rx="3" fill="#090D16" stroke="#38BDF8" stroke-width="2" />
+  <circle cx="370" cy="297" r="4.5" fill="#34D399" class="live-dot" />
+  <text x="384" y="301" class="mono" font-size="11.5" font-weight="700" fill="#E2E8F0">ONLINE   │   ASCII COMIC EDITION   │   AUTO-SYNC: 1H</text>
+</svg>

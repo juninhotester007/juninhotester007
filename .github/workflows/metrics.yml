@@ -11,40 +11,20 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Gerar visão geral, volume de trabalho e calendário 3D
+      - name: Gerar calendário isométrico 3D e volume de linhas
         uses: lowlighter/metrics@latest
         with:
           token: ${{ secrets.METRICS_TOKEN }}
           user: juninhotester007
           filename: assets/metrics-overview.svg
           template: classic
-          base: header, activity, community, repositories
-          repositories_affiliations: owner
-          config_timezone: America/Sao_Paulo
-          config_twemoji: yes
-          config_animations: yes
-          plugin_lines: yes
-          plugin_lines_sections: base
-          plugin_lines_delay: 15
-          plugin_isocalendar: yes
-          plugin_isocalendar_duration: half-year
-
-      - name: Gerar linguagens mais trabalhadas e hábitos de código
-        uses: lowlighter/metrics@latest
-        with:
-          token: ${{ secrets.METRICS_TOKEN }}
-          user: juninhotester007
-          filename: assets/metrics-languages.svg
-          template: classic
           base: ""
           repositories_affiliations: owner
           config_timezone: America/Sao_Paulo
           config_twemoji: yes
           config_animations: yes
-          plugin_languages: yes
-          plugin_languages_details: bytes-size, percentage
-          plugin_languages_limit: 12
-          plugin_languages_sections: most-used, recently-used
+          plugin_isocalendar: yes
+          plugin_isocalendar_duration: half-year
           plugin_habits: yes
           plugin_habits_from: 200
           plugin_habits_days: 30
@@ -57,6 +37,13 @@ jobs:
           ref: main
           token: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Gerar painel HQ ASCII com linguagens e estatísticas reais
+        run: python3 scripts/generate_comic_stats.py
+        env:
+          GITHUB_USERNAME: juninhotester007
+          METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
+          OUTPUT_PATH: assets/comic-stats.svg
+
       - name: Gerar animação Snake das contribuições (claro e escuro)
         uses: Platane/snk/svg-only@v3
         with:
@@ -67,12 +54,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
 
-      - name: Salvar animações no repositório
+      - name: Salvar artes atualizadas no repositório
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/github-snake.svg assets/github-snake-dark.svg
+          git add assets/comic-stats.svg assets/github-snake.svg assets/github-snake-dark.svg
           if ! git diff --staged --quiet; then
-            git commit -m "chore: atualiza animação de contribuições"
+            git commit -m "chore: atualiza quadrinhos ASCII, linguagens e animações"
             git push origin main
           fi
