@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" role="img" aria-label="Linguagens e atividade em estilo terminal ASCII de juninhotester007">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" role="img" aria-label="Linguagens e atividade em estilo terminal ASCII animado de juninhotester007">
   <defs>
-    <filter id="green-glow" x="-10%" y="-10%" width="120%" height="120%">
-      <feGaussianBlur stdDeviation="1.4" result="blur" />
+    <filter id="green-glow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="1.35" result="blur" />
       <feMerge>
         <feMergeNode in="blur" />
         <feMergeNode in="SourceGraphic" />
@@ -14,6 +14,17 @@
       <stop offset="0%" stop-color="#04150C" />
       <stop offset="100%" stop-color="#020805" />
     </linearGradient>
+    <linearGradient id="scan-beam" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00FF66" stop-opacity="0" />
+      <stop offset="50%" stop-color="#00FF66" stop-opacity="0.11" />
+      <stop offset="100%" stop-color="#00FF66" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="clip-left-panel">
+      <rect x="12" y="56" width="442" height="352" rx="4" />
+    </clipPath>
+    <clipPath id="clip-right-panel">
+      <rect x="470" y="56" width="418" height="352" rx="4" />
+    </clipPath>
   </defs>
 
   <style>
@@ -24,20 +35,101 @@
       font-family: 'Fira Code', 'JetBrains Mono', 'Trebuchet MS', monospace;
       font-weight: 800;
     }
+
+    /* Entrada suave em cascata */
     @keyframes fadeSlide {
       from { opacity: 0; transform: translateX(-8px); }
       to { opacity: 1; transform: translateX(0); }
     }
     .lang-row {
       opacity: 0;
-      animation: fadeSlide 0.5s ease-out forwards;
+      animation: fadeSlide 0.55s ease-out forwards;
     }
+
+    /* Destaque suave percorrendo as linhas de linguagens em onda contínua */
+    @keyframes rowWave {
+      0%, 100% { opacity: 0; }
+      14% { opacity: 0.085; }
+      28% { opacity: 0; }
+    }
+    .row-glow {
+      opacity: 0;
+      animation: rowWave 4.6s ease-in-out infinite;
+    }
+
+    /* Pulso contínuo nos indicadores e barras ASCII */
+    @keyframes barWave {
+      0%, 100% { opacity: 0.78; }
+      14% { opacity: 1; }
+      32% { opacity: 0.82; }
+    }
+    .bar-shimmer {
+      animation: barWave 4.6s ease-in-out infinite;
+    }
+
+    @keyframes dotBlink {
+      0%, 100% { opacity: 0.72; }
+      14% { opacity: 1; }
+      30% { opacity: 0.75; }
+    }
+    .dot-pulse {
+      animation: dotBlink 4.6s ease-in-out infinite;
+    }
+
+    @keyframes pctGlow {
+      0%, 100% { opacity: 0.76; }
+      14% { opacity: 1; }
+      30% { opacity: 0.8; }
+    }
+    .pct-pulse {
+      animation: pctGlow 4.6s ease-in-out infinite;
+    }
+
+    /* Feixe de varredura CRT descendo suavemente pelos painéis */
+    @keyframes scanSweep {
+      0% { transform: translateY(-60px); }
+      100% { transform: translateY(390px); }
+    }
+    .crt-beam-left {
+      animation: scanSweep 5.8s linear infinite;
+    }
+    .crt-beam-right {
+      animation: scanSweep 7.2s linear 1.4s infinite;
+    }
+
+    /* Cintilação orgânica no radar ASCII */
     @keyframes hotPulse {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.35; }
+      50% { opacity: 0.32; }
     }
     .hot-cell {
-      animation: hotPulse 2.1s ease-in-out infinite;
+      animation: hotPulse 2.3s ease-in-out infinite;
+    }
+
+    @keyframes warmPulse {
+      0%, 100% { opacity: 0.95; }
+      50% { opacity: 0.48; }
+    }
+    .warm-cell {
+      animation: warmPulse 3.4s ease-in-out infinite;
+    }
+
+    /* Cursor de terminal piscando */
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .cursor {
+      animation: blink 0.95s steps(1, end) infinite;
+    }
+
+    /* LED de status pulsando */
+    @keyframes liveDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+    .live-led {
+      animation: liveDot 1.6s ease-in-out infinite;
     }
   </style>
 
@@ -48,87 +140,102 @@
   <rect x="10" y="10" width="446" height="400" rx="6" fill="url(#term-panel)" stroke="#00FF66" stroke-width="2" />
   <rect x="12" y="12" width="442" height="396" rx="5" fill="url(#scanlines-stats)" />
 
-  <text x="28" y="42" class="mono" font-size="13.5" font-weight="700" fill="#00FF66" filter="url(#green-glow)">&gt; LINGUAGENS</text>
+  <text x="28" y="42" class="mono" font-size="13.5" font-weight="700" fill="#00FF66" filter="url(#green-glow)">&gt; LINGUAGENS<tspan class="cursor">_</tspan></text>
   <text x="436" y="42" class="mono" font-size="11" font-weight="700" fill="#86EFAC" text-anchor="end">14 total</text>
   <line x1="26" y1="54" x2="438" y2="54" stroke="#166534" stroke-width="1.2" />
 
+  <!-- Varredura CRT contínua no painel esquerdo -->
+  <g clip-path="url(#clip-left-panel)">
+    <rect x="12" y="56" width="442" height="44" fill="url(#scan-beam)" class="crt-beam-left" />
+  </g>
+
   <g class="lang-row" style="animation-delay: 0.00s;">
-    <circle cx="34" cy="88" r="4.5" fill="#3178c6" />
+    <rect x="24" y="76" width="414" height="23" rx="3" fill="#00FF66" class="row-glow" style="animation-delay: 0.00s;" />
+    <circle cx="34" cy="88" r="4.5" fill="#3178c6" class="dot-pulse" style="animation-delay: 0.00s;" />
     <text x="48" y="92" class="mono" font-size="12.5" font-weight="700" fill="#ECFDF5">TypeScript</text>
-    <text x="164" y="92" class="mono" font-size="12.5" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#3178c6">████████████</tspan><tspan fill="#14532D">░░░</tspan><tspan fill="#166534">]</tspan></text>
-    <text x="378" y="92" class="mono" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end"> 79.2%</text>
+    <text x="164" y="92" class="mono bar-shimmer" font-size="12.5" style="animation-delay: 0.00s;" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#3178c6" filter="url(#green-glow)">████████████</tspan><tspan fill="#14532D">░░░</tspan><tspan fill="#166534">]</tspan></text>
+    <text x="378" y="92" class="mono pct-pulse" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end" style="animation-delay: 0.00s;"> 79.2%</text>
     <rect x="388" y="79" width="44" height="17" rx="2" fill="#052E16" stroke="#16A34A" stroke-width="1" />
     <text x="410" y="91" class="mono" font-size="10" font-weight="700" fill="#86EFAC" text-anchor="middle">26p</text>
   </g>
   <g class="lang-row" style="animation-delay: 0.08s;">
-    <circle cx="34" cy="119" r="4.5" fill="#f1e05a" />
+    <rect x="24" y="107" width="414" height="23" rx="3" fill="#00FF66" class="row-glow" style="animation-delay: 0.38s;" />
+    <circle cx="34" cy="119" r="4.5" fill="#f1e05a" class="dot-pulse" style="animation-delay: 0.38s;" />
     <text x="48" y="123" class="mono" font-size="12.5" font-weight="700" fill="#ECFDF5">JavaScript</text>
-    <text x="164" y="123" class="mono" font-size="12.5" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#f1e05a">█</tspan><tspan fill="#14532D">░░░░░░░░░░░░░░</tspan><tspan fill="#166534">]</tspan></text>
-    <text x="378" y="123" class="mono" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end">  8.4%</text>
+    <text x="164" y="123" class="mono bar-shimmer" font-size="12.5" style="animation-delay: 0.38s;" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#f1e05a" filter="url(#green-glow)">█</tspan><tspan fill="#14532D">░░░░░░░░░░░░░░</tspan><tspan fill="#166534">]</tspan></text>
+    <text x="378" y="123" class="mono pct-pulse" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end" style="animation-delay: 0.38s;">  8.4%</text>
     <rect x="388" y="110" width="44" height="17" rx="2" fill="#052E16" stroke="#16A34A" stroke-width="1" />
     <text x="410" y="122" class="mono" font-size="10" font-weight="700" fill="#86EFAC" text-anchor="middle">32p</text>
   </g>
   <g class="lang-row" style="animation-delay: 0.16s;">
-    <circle cx="34" cy="150" r="4.5" fill="#e34c26" />
+    <rect x="24" y="138" width="414" height="23" rx="3" fill="#00FF66" class="row-glow" style="animation-delay: 0.76s;" />
+    <circle cx="34" cy="150" r="4.5" fill="#e34c26" class="dot-pulse" style="animation-delay: 0.76s;" />
     <text x="48" y="154" class="mono" font-size="12.5" font-weight="700" fill="#ECFDF5">HTML</text>
-    <text x="164" y="154" class="mono" font-size="12.5" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#e34c26">█</tspan><tspan fill="#14532D">░░░░░░░░░░░░░░</tspan><tspan fill="#166534">]</tspan></text>
-    <text x="378" y="154" class="mono" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end">  4.3%</text>
+    <text x="164" y="154" class="mono bar-shimmer" font-size="12.5" style="animation-delay: 0.76s;" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#e34c26" filter="url(#green-glow)">█</tspan><tspan fill="#14532D">░░░░░░░░░░░░░░</tspan><tspan fill="#166534">]</tspan></text>
+    <text x="378" y="154" class="mono pct-pulse" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end" style="animation-delay: 0.76s;">  4.3%</text>
     <rect x="388" y="141" width="44" height="17" rx="2" fill="#052E16" stroke="#16A34A" stroke-width="1" />
     <text x="410" y="153" class="mono" font-size="10" font-weight="700" fill="#86EFAC" text-anchor="middle">32p</text>
   </g>
   <g class="lang-row" style="animation-delay: 0.24s;">
-    <circle cx="34" cy="181" r="4.5" fill="#663399" />
+    <rect x="24" y="169" width="414" height="23" rx="3" fill="#00FF66" class="row-glow" style="animation-delay: 1.14s;" />
+    <circle cx="34" cy="181" r="4.5" fill="#663399" class="dot-pulse" style="animation-delay: 1.14s;" />
     <text x="48" y="185" class="mono" font-size="12.5" font-weight="700" fill="#ECFDF5">CSS</text>
-    <text x="164" y="185" class="mono" font-size="12.5" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#663399">█</tspan><tspan fill="#14532D">░░░░░░░░░░░░░░</tspan><tspan fill="#166534">]</tspan></text>
-    <text x="378" y="185" class="mono" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end">  3.1%</text>
+    <text x="164" y="185" class="mono bar-shimmer" font-size="12.5" style="animation-delay: 1.14s;" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#663399" filter="url(#green-glow)">█</tspan><tspan fill="#14532D">░░░░░░░░░░░░░░</tspan><tspan fill="#166534">]</tspan></text>
+    <text x="378" y="185" class="mono pct-pulse" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end" style="animation-delay: 1.14s;">  3.1%</text>
     <rect x="388" y="172" width="44" height="17" rx="2" fill="#052E16" stroke="#16A34A" stroke-width="1" />
     <text x="410" y="184" class="mono" font-size="10" font-weight="700" fill="#86EFAC" text-anchor="middle">31p</text>
   </g>
   <g class="lang-row" style="animation-delay: 0.32s;">
-    <circle cx="34" cy="212" r="4.5" fill="#3572A5" />
+    <rect x="24" y="200" width="414" height="23" rx="3" fill="#00FF66" class="row-glow" style="animation-delay: 1.52s;" />
+    <circle cx="34" cy="212" r="4.5" fill="#3572A5" class="dot-pulse" style="animation-delay: 1.52s;" />
     <text x="48" y="216" class="mono" font-size="12.5" font-weight="700" fill="#ECFDF5">Python</text>
-    <text x="164" y="216" class="mono" font-size="12.5" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#3572A5">█</tspan><tspan fill="#14532D">░░░░░░░░░░░░░░</tspan><tspan fill="#166534">]</tspan></text>
-    <text x="378" y="216" class="mono" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end">  2.1%</text>
+    <text x="164" y="216" class="mono bar-shimmer" font-size="12.5" style="animation-delay: 1.52s;" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#3572A5" filter="url(#green-glow)">█</tspan><tspan fill="#14532D">░░░░░░░░░░░░░░</tspan><tspan fill="#166534">]</tspan></text>
+    <text x="378" y="216" class="mono pct-pulse" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end" style="animation-delay: 1.52s;">  2.1%</text>
     <rect x="388" y="203" width="44" height="17" rx="2" fill="#052E16" stroke="#16A34A" stroke-width="1" />
     <text x="410" y="215" class="mono" font-size="10" font-weight="700" fill="#86EFAC" text-anchor="middle">7p</text>
   </g>
   <g class="lang-row" style="animation-delay: 0.40s;">
-    <circle cx="34" cy="243" r="4.5" fill="#A97BFF" />
+    <rect x="24" y="231" width="414" height="23" rx="3" fill="#00FF66" class="row-glow" style="animation-delay: 1.90s;" />
+    <circle cx="34" cy="243" r="4.5" fill="#A97BFF" class="dot-pulse" style="animation-delay: 1.90s;" />
     <text x="48" y="247" class="mono" font-size="12.5" font-weight="700" fill="#ECFDF5">Kotlin</text>
-    <text x="164" y="247" class="mono" font-size="12.5" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#A97BFF">█</tspan><tspan fill="#14532D">░░░░░░░░░░░░░░</tspan><tspan fill="#166534">]</tspan></text>
-    <text x="378" y="247" class="mono" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end">  1.0%</text>
+    <text x="164" y="247" class="mono bar-shimmer" font-size="12.5" style="animation-delay: 1.90s;" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#A97BFF" filter="url(#green-glow)">█</tspan><tspan fill="#14532D">░░░░░░░░░░░░░░</tspan><tspan fill="#166534">]</tspan></text>
+    <text x="378" y="247" class="mono pct-pulse" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end" style="animation-delay: 1.90s;">  1.0%</text>
     <rect x="388" y="234" width="44" height="17" rx="2" fill="#052E16" stroke="#16A34A" stroke-width="1" />
     <text x="410" y="246" class="mono" font-size="10" font-weight="700" fill="#86EFAC" text-anchor="middle">2p</text>
   </g>
   <g class="lang-row" style="animation-delay: 0.48s;">
-    <circle cx="34" cy="274" r="4.5" fill="#336790" />
+    <rect x="24" y="262" width="414" height="23" rx="3" fill="#00FF66" class="row-glow" style="animation-delay: 2.28s;" />
+    <circle cx="34" cy="274" r="4.5" fill="#336790" class="dot-pulse" style="animation-delay: 2.28s;" />
     <text x="48" y="278" class="mono" font-size="12.5" font-weight="700" fill="#ECFDF5">PLpgSQL</text>
-    <text x="164" y="278" class="mono" font-size="12.5" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#336790">█</tspan><tspan fill="#14532D">░░░░░░░░░░░░░░</tspan><tspan fill="#166534">]</tspan></text>
-    <text x="378" y="278" class="mono" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end">  0.6%</text>
+    <text x="164" y="278" class="mono bar-shimmer" font-size="12.5" style="animation-delay: 2.28s;" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#336790" filter="url(#green-glow)">█</tspan><tspan fill="#14532D">░░░░░░░░░░░░░░</tspan><tspan fill="#166534">]</tspan></text>
+    <text x="378" y="278" class="mono pct-pulse" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end" style="animation-delay: 2.28s;">  0.6%</text>
     <rect x="388" y="265" width="44" height="17" rx="2" fill="#052E16" stroke="#16A34A" stroke-width="1" />
     <text x="410" y="277" class="mono" font-size="10" font-weight="700" fill="#86EFAC" text-anchor="middle">1p</text>
   </g>
   <g class="lang-row" style="animation-delay: 0.56s;">
-    <circle cx="34" cy="305" r="4.5" fill="#ff3e00" />
+    <rect x="24" y="293" width="414" height="23" rx="3" fill="#00FF66" class="row-glow" style="animation-delay: 2.66s;" />
+    <circle cx="34" cy="305" r="4.5" fill="#ff3e00" class="dot-pulse" style="animation-delay: 2.66s;" />
     <text x="48" y="309" class="mono" font-size="12.5" font-weight="700" fill="#ECFDF5">Svelte</text>
-    <text x="164" y="309" class="mono" font-size="12.5" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#ff3e00">█</tspan><tspan fill="#14532D">░░░░░░░░░░░░░░</tspan><tspan fill="#166534">]</tspan></text>
-    <text x="378" y="309" class="mono" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end">  0.5%</text>
+    <text x="164" y="309" class="mono bar-shimmer" font-size="12.5" style="animation-delay: 2.66s;" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#ff3e00" filter="url(#green-glow)">█</tspan><tspan fill="#14532D">░░░░░░░░░░░░░░</tspan><tspan fill="#166534">]</tspan></text>
+    <text x="378" y="309" class="mono pct-pulse" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end" style="animation-delay: 2.66s;">  0.5%</text>
     <rect x="388" y="296" width="44" height="17" rx="2" fill="#052E16" stroke="#16A34A" stroke-width="1" />
     <text x="410" y="308" class="mono" font-size="10" font-weight="700" fill="#86EFAC" text-anchor="middle">1p</text>
   </g>
   <g class="lang-row" style="animation-delay: 0.64s;">
-    <circle cx="34" cy="336" r="4.5" fill="#00ADD8" />
+    <rect x="24" y="324" width="414" height="23" rx="3" fill="#00FF66" class="row-glow" style="animation-delay: 3.04s;" />
+    <circle cx="34" cy="336" r="4.5" fill="#00ADD8" class="dot-pulse" style="animation-delay: 3.04s;" />
     <text x="48" y="340" class="mono" font-size="12.5" font-weight="700" fill="#ECFDF5">Go</text>
-    <text x="164" y="340" class="mono" font-size="12.5" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#00ADD8">█</tspan><tspan fill="#14532D">░░░░░░░░░░░░░░</tspan><tspan fill="#166534">]</tspan></text>
-    <text x="378" y="340" class="mono" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end">  0.5%</text>
+    <text x="164" y="340" class="mono bar-shimmer" font-size="12.5" style="animation-delay: 3.04s;" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#00ADD8" filter="url(#green-glow)">█</tspan><tspan fill="#14532D">░░░░░░░░░░░░░░</tspan><tspan fill="#166534">]</tspan></text>
+    <text x="378" y="340" class="mono pct-pulse" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end" style="animation-delay: 3.04s;">  0.5%</text>
     <rect x="388" y="327" width="44" height="17" rx="2" fill="#052E16" stroke="#16A34A" stroke-width="1" />
     <text x="410" y="339" class="mono" font-size="10" font-weight="700" fill="#86EFAC" text-anchor="middle">1p</text>
   </g>
   <g class="lang-row" style="animation-delay: 0.72s;">
-    <circle cx="34" cy="367" r="4.5" fill="#dea584" />
+    <rect x="24" y="355" width="414" height="23" rx="3" fill="#00FF66" class="row-glow" style="animation-delay: 3.42s;" />
+    <circle cx="34" cy="367" r="4.5" fill="#dea584" class="dot-pulse" style="animation-delay: 3.42s;" />
     <text x="48" y="371" class="mono" font-size="12.5" font-weight="700" fill="#ECFDF5">Rust</text>
-    <text x="164" y="371" class="mono" font-size="12.5" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#dea584">█</tspan><tspan fill="#14532D">░░░░░░░░░░░░░░</tspan><tspan fill="#166534">]</tspan></text>
-    <text x="378" y="371" class="mono" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end">  0.3%</text>
+    <text x="164" y="371" class="mono bar-shimmer" font-size="12.5" style="animation-delay: 3.42s;" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#dea584" filter="url(#green-glow)">█</tspan><tspan fill="#14532D">░░░░░░░░░░░░░░</tspan><tspan fill="#166534">]</tspan></text>
+    <text x="378" y="371" class="mono pct-pulse" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end" style="animation-delay: 3.42s;">  0.3%</text>
     <rect x="388" y="358" width="44" height="17" rx="2" fill="#052E16" stroke="#16A34A" stroke-width="1" />
     <text x="410" y="370" class="mono" font-size="10" font-weight="700" fill="#86EFAC" text-anchor="middle">1p</text>
   </g>
@@ -139,14 +246,20 @@
   <rect x="468" y="10" width="422" height="400" rx="6" fill="url(#term-panel)" stroke="#00FF66" stroke-width="2" />
   <rect x="470" y="12" width="418" height="396" rx="5" fill="url(#scanlines-stats)" />
 
-  <text x="486" y="42" class="mono" font-size="13.5" font-weight="700" fill="#00FF66" filter="url(#green-glow)">&gt; ATIVIDADE</text>
-  <text x="872" y="42" class="mono" font-size="10.5" fill="#86EFAC" text-anchor="end">21/12/2026 23:29 BRT</text>
+  <text x="486" y="42" class="mono" font-size="13.5" font-weight="700" fill="#00FF66" filter="url(#green-glow)">&gt; ATIVIDADE<tspan class="cursor">_</tspan></text>
+  <circle cx="722" cy="38" r="3.5" fill="#00FF66" class="live-led" filter="url(#green-glow)" />
+  <text x="872" y="42" class="mono" font-size="10.5" fill="#86EFAC" text-anchor="end">21/12/2026 23:33 BRT</text>
   <line x1="484" y1="54" x2="874" y2="54" stroke="#166534" stroke-width="1.2" />
+
+  <!-- Varredura CRT contínua no painel direito -->
+  <g clip-path="url(#clip-right-panel)">
+    <rect x="470" y="56" width="418" height="44" fill="url(#scan-beam)" class="crt-beam-right" />
+  </g>
 
   <!-- 2x2 Metric Boxes -->
   <rect x="484" y="72" width="188" height="62" rx="4" fill="#031A0F" stroke="#16A34A" stroke-width="1.6" />
   <text x="498" y="92" class="mono" font-size="10.5" font-weight="700" fill="#86EFAC">CONTRIBUIÇÕES (1 ANO)</text>
-  <text x="498" y="122" class="stat-num" font-size="24" fill="#00FF66" filter="url(#green-glow)">1.707</text>
+  <text x="498" y="122" class="stat-num" font-size="24" fill="#00FF66" filter="url(#green-glow)">1.708</text>
 
   <rect x="686" y="72" width="188" height="62" rx="4" fill="#031A0F" stroke="#16A34A" stroke-width="1.6" />
   <text x="700" y="92" class="mono" font-size="10.5" font-weight="700" fill="#86EFAC">REPOSITÓRIOS</text>
@@ -169,21 +282,21 @@
   <text x="496" y="360" class="mono" font-size="9.5" fill="#4ADE80" opacity="0.7">Sáb</text>
 
   <g filter="url(#green-glow)">
-  <text x="534.0" y="264" class="mono" font-size="13" fill="#4ADE80" text-anchor="middle">▓</text>
-  <text x="534.0" y="280" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
+  <text x="534.0" y="264" class="mono hot-cell" font-size="13" fill="#4ADE80" text-anchor="middle" style="animation-delay:0.00s;">▓</text>
+  <text x="534.0" y="280" class="mono warm-cell" font-size="13" fill="#22C55E" text-anchor="middle" style="animation-delay:0.23s;">▒</text>
   <text x="534.0" y="296" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="534.0" y="312" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
+  <text x="534.0" y="312" class="mono warm-cell" font-size="13" fill="#22C55E" text-anchor="middle" style="animation-delay:0.69s;">▒</text>
   <text x="534.0" y="328" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
   <text x="534.0" y="344" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="534.0" y="360" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
+  <text x="534.0" y="360" class="mono warm-cell" font-size="13" fill="#22C55E" text-anchor="middle" style="animation-delay:1.38s;">▒</text>
   <text x="550.5" y="264" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
   <text x="550.5" y="280" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="550.5" y="296" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
+  <text x="550.5" y="296" class="mono warm-cell" font-size="13" fill="#22C55E" text-anchor="middle" style="animation-delay:0.73s;">▒</text>
   <text x="550.5" y="312" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
   <text x="550.5" y="328" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
   <text x="550.5" y="344" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
   <text x="550.5" y="360" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
-  <text x="567.0" y="264" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
+  <text x="567.0" y="264" class="mono warm-cell" font-size="13" fill="#22C55E" text-anchor="middle" style="animation-delay:0.54s;">▒</text>
   <text x="567.0" y="280" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
   <text x="567.0" y="296" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
   <text x="567.0" y="312" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
@@ -197,15 +310,15 @@
   <text x="583.5" y="328" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
   <text x="583.5" y="344" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
   <text x="583.5" y="360" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="600.0" y="264" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
-  <text x="600.0" y="280" class="mono" font-size="13" fill="#4ADE80" text-anchor="middle">▓</text>
+  <text x="600.0" y="264" class="mono warm-cell" font-size="13" fill="#22C55E" text-anchor="middle" style="animation-delay:1.08s;">▒</text>
+  <text x="600.0" y="280" class="mono hot-cell" font-size="13" fill="#4ADE80" text-anchor="middle" style="animation-delay:1.07s;">▓</text>
   <text x="600.0" y="296" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
   <text x="600.0" y="312" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
   <text x="600.0" y="328" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
   <text x="600.0" y="344" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
   <text x="600.0" y="360" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="616.5" y="264" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
-  <text x="616.5" y="280" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
+  <text x="616.5" y="264" class="mono warm-cell" font-size="13" fill="#22C55E" text-anchor="middle" style="animation-delay:1.35s;">▒</text>
+  <text x="616.5" y="280" class="mono warm-cell" font-size="13" fill="#22C55E" text-anchor="middle" style="animation-delay:1.58s;">▒</text>
   <text x="616.5" y="296" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
   <text x="616.5" y="312" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
   <text x="616.5" y="328" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
@@ -224,7 +337,7 @@
   <text x="649.5" y="312" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
   <text x="649.5" y="328" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
   <text x="649.5" y="344" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="649.5" y="360" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
+  <text x="649.5" y="360" class="mono warm-cell" font-size="13" fill="#22C55E" text-anchor="middle" style="animation-delay:3.27s;">▒</text>
   <text x="666.0" y="264" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
   <text x="666.0" y="280" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
   <text x="666.0" y="296" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
@@ -270,21 +383,21 @@
   <text x="765.0" y="264" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
   <text x="765.0" y="280" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
   <text x="765.0" y="296" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="765.0" y="312" class="mono" font-size="13" fill="#4ADE80" text-anchor="middle">▓</text>
-  <text x="765.0" y="328" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
+  <text x="765.0" y="312" class="mono hot-cell" font-size="13" fill="#4ADE80" text-anchor="middle" style="animation-delay:0.39s;">▓</text>
+  <text x="765.0" y="328" class="mono warm-cell" font-size="13" fill="#22C55E" text-anchor="middle" style="animation-delay:0.70s;">▒</text>
   <text x="765.0" y="344" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
   <text x="765.0" y="360" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
   <text x="781.5" y="264" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
   <text x="781.5" y="280" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
   <text x="781.5" y="296" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
   <text x="781.5" y="312" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="781.5" y="328" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
-  <text x="781.5" y="344" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
-  <text x="781.5" y="360" class="mono" font-size="13" fill="#4ADE80" text-anchor="middle">▓</text>
-  <text x="798.0" y="264" class="mono" font-size="13" fill="#4ADE80" text-anchor="middle">▓</text>
-  <text x="798.0" y="280" class="mono" font-size="13" fill="#4ADE80" text-anchor="middle">▓</text>
+  <text x="781.5" y="328" class="mono warm-cell" font-size="13" fill="#22C55E" text-anchor="middle" style="animation-delay:0.97s;">▒</text>
+  <text x="781.5" y="344" class="mono warm-cell" font-size="13" fill="#22C55E" text-anchor="middle" style="animation-delay:1.20s;">▒</text>
+  <text x="781.5" y="360" class="mono hot-cell" font-size="13" fill="#4ADE80" text-anchor="middle" style="animation-delay:1.51s;">▓</text>
+  <text x="798.0" y="264" class="mono hot-cell" font-size="13" fill="#4ADE80" text-anchor="middle" style="animation-delay:3.04s;">▓</text>
+  <text x="798.0" y="280" class="mono hot-cell" font-size="13" fill="#4ADE80" text-anchor="middle" style="animation-delay:0.15s;">▓</text>
   <text x="798.0" y="296" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="798.0" y="312" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
+  <text x="798.0" y="312" class="mono warm-cell" font-size="13" fill="#22C55E" text-anchor="middle" style="animation-delay:1.01s;">▒</text>
   <text x="798.0" y="328" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
   <text x="798.0" y="344" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
   <text x="798.0" y="360" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
@@ -301,9 +414,9 @@
   <text x="831.0" y="312" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
   <text x="831.0" y="328" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
   <text x="831.0" y="344" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
-  <text x="831.0" y="360" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
+  <text x="831.0" y="360" class="mono warm-cell" font-size="13" fill="#22C55E" text-anchor="middle" style="animation-delay:2.24s;">▒</text>
   <text x="847.5" y="264" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="847.5" y="280" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
+  <text x="847.5" y="280" class="mono warm-cell" font-size="13" fill="#22C55E" text-anchor="middle" style="animation-delay:1.36s;">▒</text>
   </g>
 
   <text x="486" y="394" class="mono" font-size="10" fill="#4ADE80" opacity="0.75">Intensidade: <tspan fill="#14532D">·</tspan> <tspan fill="#15803D">░</tspan> <tspan fill="#22C55E">▒</tspan> <tspan fill="#4ADE80">▓</tspan> <tspan fill="#00FF66">█</tspan></text>
