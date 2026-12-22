@@ -1,11 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="456" viewBox="0 0 900 456" role="img" aria-label="Painel em quadrinhos ASCII com linguagens e estatísticas de trabalho de juninhotester007">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" role="img" aria-label="Linguagens e atividade em estilo terminal ASCII de juninhotester007">
   <defs>
-    <pattern id="halftone-stats" width="10" height="10" patternUnits="userSpaceOnUse">
-      <circle cx="3" cy="3" r="1.3" fill="#1E293B" opacity="0.7" />
+    <filter id="green-glow" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="1.4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <pattern id="scanlines-stats" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="4" height="1" fill="#00FF66" opacity="0.035" />
     </pattern>
-    <linearGradient id="panel-grad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#111827" />
-      <stop offset="100%" stop-color="#090D16" />
+    <linearGradient id="term-panel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#04150C" />
+      <stop offset="100%" stop-color="#020805" />
     </linearGradient>
   </defs>
 
@@ -13,10 +20,9 @@
     .mono {
       font-family: 'Fira Code', 'JetBrains Mono', 'Cascadia Code', 'Courier New', monospace;
     }
-    .comic-title {
-      font-family: 'Impact', 'Arial Black', 'Trebuchet MS', sans-serif;
-      font-weight: 900;
-      letter-spacing: 1.5px;
+    .stat-num {
+      font-family: 'Fira Code', 'JetBrains Mono', 'Trebuchet MS', monospace;
+      font-weight: 800;
     }
     @keyframes fadeSlide {
       from { opacity: 0; transform: translateX(-8px); }
@@ -28,313 +34,277 @@
     }
     @keyframes hotPulse {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.45; }
+      50% { opacity: 0.35; }
     }
     .hot-cell {
-      animation: hotPulse 2.2s ease-in-out infinite;
-    }
-    @keyframes badgeBounce {
-      0%, 100% { transform: scale(1) rotate(-7deg); }
-      50% { transform: scale(1.07) rotate(-3deg); }
-    }
-    .live-burst {
-      transform-origin: 844px 414px;
-      animation: badgeBounce 2s ease-in-out infinite;
+      animation: hotPulse 2.1s ease-in-out infinite;
     }
   </style>
 
-  <!-- Outer Comic Frame -->
-  <rect x="0" y="0" width="900" height="456" rx="10" fill="#0B0F19" />
-  <rect x="4" y="4" width="892" height="448" rx="8" fill="none" stroke="#38BDF8" stroke-width="3" />
-
-  <!-- Top Comic Strip -->
-  <rect x="17" y="15" width="872" height="28" rx="2" fill="#000000" />
-  <rect x="14" y="12" width="872" height="28" rx="2" fill="#38BDF8" stroke="#000000" stroke-width="3" />
-  <text x="26" y="30" class="mono" font-size="11.5" font-weight="700" fill="#0B0F19">★ QUADRO 02 • TELEMETRIA REAL (PÚBLICO + PRIVADO)</text>
-  <text x="874" y="30" class="mono" font-size="11" font-weight="700" fill="#0B0F19" text-anchor="end">SYNC: 21/12/2026 23:17 BRT</text>
+  <!-- Outer Frame -->
+  <rect x="0" y="0" width="900" height="420" rx="10" fill="#020504" />
 
   <!-- ==================== LEFT PANEL: LANGUAGES ==================== -->
-  <rect x="18" y="56" width="440" height="386" rx="4" fill="#000000" />
-  <rect x="14" y="52" width="440" height="386" rx="4" fill="url(#panel-grad)" stroke="#000000" stroke-width="3.5" />
-  <rect x="16" y="54" width="436" height="382" rx="3" fill="url(#halftone-stats)" />
+  <rect x="10" y="10" width="446" height="400" rx="6" fill="url(#term-panel)" stroke="#00FF66" stroke-width="2" />
+  <rect x="12" y="12" width="442" height="396" rx="5" fill="url(#scanlines-stats)" />
 
-  <!-- Panel Header -->
-  <rect x="27" y="65" width="414" height="28" fill="#000000" />
-  <rect x="24" y="62" width="414" height="28" fill="#FACC15" stroke="#000000" stroke-width="2.5" />
-  <text x="36" y="81" class="comic-title" font-size="15" fill="#0B0F19">⚡ ARSENAL DE LINGUAGENS</text>
-  <text x="428" y="80" class="mono" font-size="10.5" font-weight="700" fill="#0B0F19" text-anchor="end">14 DETECTADAS</text>
+  <text x="28" y="42" class="mono" font-size="13.5" font-weight="700" fill="#00FF66" filter="url(#green-glow)">&gt; LINGUAGENS</text>
+  <text x="436" y="42" class="mono" font-size="11" font-weight="700" fill="#86EFAC" text-anchor="end">14 total</text>
+  <line x1="26" y1="54" x2="438" y2="54" stroke="#166534" stroke-width="1.2" />
 
-  <!-- Language Rows -->
   <g class="lang-row" style="animation-delay: 0.00s;">
-    <circle cx="34" cy="116" r="5" fill="#3178c6" stroke="#000000" stroke-width="1.5" />
-    <text x="48" y="120" class="mono" font-size="12.5" font-weight="700" fill="#F8FAFC">TypeScript</text>
-    <text x="164" y="120" class="mono" font-size="12.5" xml:space="preserve"><tspan fill="#64748B">[</tspan><tspan fill="#3178c6">████████████</tspan><tspan fill="#334155">░░░</tspan><tspan fill="#64748B">]</tspan></text>
-    <text x="378" y="120" class="mono" font-size="12" font-weight="700" fill="#FACC15" text-anchor="end"> 79.2%</text>
-    <rect x="388" y="107" width="44" height="17" rx="3" fill="#1E293B" stroke="#000000" stroke-width="1.4" />
-    <text x="410" y="119" class="mono" font-size="10" font-weight="700" fill="#93C5FD" text-anchor="middle">26p</text>
+    <circle cx="34" cy="88" r="4.5" fill="#3178c6" />
+    <text x="48" y="92" class="mono" font-size="12.5" font-weight="700" fill="#ECFDF5">TypeScript</text>
+    <text x="164" y="92" class="mono" font-size="12.5" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#3178c6">████████████</tspan><tspan fill="#14532D">░░░</tspan><tspan fill="#166534">]</tspan></text>
+    <text x="378" y="92" class="mono" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end"> 79.2%</text>
+    <rect x="388" y="79" width="44" height="17" rx="2" fill="#052E16" stroke="#16A34A" stroke-width="1" />
+    <text x="410" y="91" class="mono" font-size="10" font-weight="700" fill="#86EFAC" text-anchor="middle">26p</text>
   </g>
-  <g class="lang-row" style="animation-delay: 0.09s;">
-    <circle cx="34" cy="146" r="5" fill="#f1e05a" stroke="#000000" stroke-width="1.5" />
-    <text x="48" y="150" class="mono" font-size="12.5" font-weight="700" fill="#F8FAFC">JavaScript</text>
-    <text x="164" y="150" class="mono" font-size="12.5" xml:space="preserve"><tspan fill="#64748B">[</tspan><tspan fill="#f1e05a">█</tspan><tspan fill="#334155">░░░░░░░░░░░░░░</tspan><tspan fill="#64748B">]</tspan></text>
-    <text x="378" y="150" class="mono" font-size="12" font-weight="700" fill="#FACC15" text-anchor="end">  8.4%</text>
-    <rect x="388" y="137" width="44" height="17" rx="3" fill="#1E293B" stroke="#000000" stroke-width="1.4" />
-    <text x="410" y="149" class="mono" font-size="10" font-weight="700" fill="#93C5FD" text-anchor="middle">32p</text>
+  <g class="lang-row" style="animation-delay: 0.08s;">
+    <circle cx="34" cy="119" r="4.5" fill="#f1e05a" />
+    <text x="48" y="123" class="mono" font-size="12.5" font-weight="700" fill="#ECFDF5">JavaScript</text>
+    <text x="164" y="123" class="mono" font-size="12.5" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#f1e05a">█</tspan><tspan fill="#14532D">░░░░░░░░░░░░░░</tspan><tspan fill="#166534">]</tspan></text>
+    <text x="378" y="123" class="mono" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end">  8.4%</text>
+    <rect x="388" y="110" width="44" height="17" rx="2" fill="#052E16" stroke="#16A34A" stroke-width="1" />
+    <text x="410" y="122" class="mono" font-size="10" font-weight="700" fill="#86EFAC" text-anchor="middle">32p</text>
   </g>
-  <g class="lang-row" style="animation-delay: 0.18s;">
-    <circle cx="34" cy="176" r="5" fill="#e34c26" stroke="#000000" stroke-width="1.5" />
-    <text x="48" y="180" class="mono" font-size="12.5" font-weight="700" fill="#F8FAFC">HTML</text>
-    <text x="164" y="180" class="mono" font-size="12.5" xml:space="preserve"><tspan fill="#64748B">[</tspan><tspan fill="#e34c26">█</tspan><tspan fill="#334155">░░░░░░░░░░░░░░</tspan><tspan fill="#64748B">]</tspan></text>
-    <text x="378" y="180" class="mono" font-size="12" font-weight="700" fill="#FACC15" text-anchor="end">  4.3%</text>
-    <rect x="388" y="167" width="44" height="17" rx="3" fill="#1E293B" stroke="#000000" stroke-width="1.4" />
-    <text x="410" y="179" class="mono" font-size="10" font-weight="700" fill="#93C5FD" text-anchor="middle">32p</text>
+  <g class="lang-row" style="animation-delay: 0.16s;">
+    <circle cx="34" cy="150" r="4.5" fill="#e34c26" />
+    <text x="48" y="154" class="mono" font-size="12.5" font-weight="700" fill="#ECFDF5">HTML</text>
+    <text x="164" y="154" class="mono" font-size="12.5" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#e34c26">█</tspan><tspan fill="#14532D">░░░░░░░░░░░░░░</tspan><tspan fill="#166534">]</tspan></text>
+    <text x="378" y="154" class="mono" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end">  4.3%</text>
+    <rect x="388" y="141" width="44" height="17" rx="2" fill="#052E16" stroke="#16A34A" stroke-width="1" />
+    <text x="410" y="153" class="mono" font-size="10" font-weight="700" fill="#86EFAC" text-anchor="middle">32p</text>
   </g>
-  <g class="lang-row" style="animation-delay: 0.27s;">
-    <circle cx="34" cy="206" r="5" fill="#663399" stroke="#000000" stroke-width="1.5" />
-    <text x="48" y="210" class="mono" font-size="12.5" font-weight="700" fill="#F8FAFC">CSS</text>
-    <text x="164" y="210" class="mono" font-size="12.5" xml:space="preserve"><tspan fill="#64748B">[</tspan><tspan fill="#663399">█</tspan><tspan fill="#334155">░░░░░░░░░░░░░░</tspan><tspan fill="#64748B">]</tspan></text>
-    <text x="378" y="210" class="mono" font-size="12" font-weight="700" fill="#FACC15" text-anchor="end">  3.1%</text>
-    <rect x="388" y="197" width="44" height="17" rx="3" fill="#1E293B" stroke="#000000" stroke-width="1.4" />
-    <text x="410" y="209" class="mono" font-size="10" font-weight="700" fill="#93C5FD" text-anchor="middle">31p</text>
+  <g class="lang-row" style="animation-delay: 0.24s;">
+    <circle cx="34" cy="181" r="4.5" fill="#663399" />
+    <text x="48" y="185" class="mono" font-size="12.5" font-weight="700" fill="#ECFDF5">CSS</text>
+    <text x="164" y="185" class="mono" font-size="12.5" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#663399">█</tspan><tspan fill="#14532D">░░░░░░░░░░░░░░</tspan><tspan fill="#166534">]</tspan></text>
+    <text x="378" y="185" class="mono" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end">  3.1%</text>
+    <rect x="388" y="172" width="44" height="17" rx="2" fill="#052E16" stroke="#16A34A" stroke-width="1" />
+    <text x="410" y="184" class="mono" font-size="10" font-weight="700" fill="#86EFAC" text-anchor="middle">31p</text>
   </g>
-  <g class="lang-row" style="animation-delay: 0.36s;">
-    <circle cx="34" cy="236" r="5" fill="#3572A5" stroke="#000000" stroke-width="1.5" />
-    <text x="48" y="240" class="mono" font-size="12.5" font-weight="700" fill="#F8FAFC">Python</text>
-    <text x="164" y="240" class="mono" font-size="12.5" xml:space="preserve"><tspan fill="#64748B">[</tspan><tspan fill="#3572A5">█</tspan><tspan fill="#334155">░░░░░░░░░░░░░░</tspan><tspan fill="#64748B">]</tspan></text>
-    <text x="378" y="240" class="mono" font-size="12" font-weight="700" fill="#FACC15" text-anchor="end">  2.1%</text>
-    <rect x="388" y="227" width="44" height="17" rx="3" fill="#1E293B" stroke="#000000" stroke-width="1.4" />
-    <text x="410" y="239" class="mono" font-size="10" font-weight="700" fill="#93C5FD" text-anchor="middle">7p</text>
+  <g class="lang-row" style="animation-delay: 0.32s;">
+    <circle cx="34" cy="212" r="4.5" fill="#3572A5" />
+    <text x="48" y="216" class="mono" font-size="12.5" font-weight="700" fill="#ECFDF5">Python</text>
+    <text x="164" y="216" class="mono" font-size="12.5" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#3572A5">█</tspan><tspan fill="#14532D">░░░░░░░░░░░░░░</tspan><tspan fill="#166534">]</tspan></text>
+    <text x="378" y="216" class="mono" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end">  2.1%</text>
+    <rect x="388" y="203" width="44" height="17" rx="2" fill="#052E16" stroke="#16A34A" stroke-width="1" />
+    <text x="410" y="215" class="mono" font-size="10" font-weight="700" fill="#86EFAC" text-anchor="middle">7p</text>
   </g>
-  <g class="lang-row" style="animation-delay: 0.45s;">
-    <circle cx="34" cy="266" r="5" fill="#A97BFF" stroke="#000000" stroke-width="1.5" />
-    <text x="48" y="270" class="mono" font-size="12.5" font-weight="700" fill="#F8FAFC">Kotlin</text>
-    <text x="164" y="270" class="mono" font-size="12.5" xml:space="preserve"><tspan fill="#64748B">[</tspan><tspan fill="#A97BFF">█</tspan><tspan fill="#334155">░░░░░░░░░░░░░░</tspan><tspan fill="#64748B">]</tspan></text>
-    <text x="378" y="270" class="mono" font-size="12" font-weight="700" fill="#FACC15" text-anchor="end">  1.0%</text>
-    <rect x="388" y="257" width="44" height="17" rx="3" fill="#1E293B" stroke="#000000" stroke-width="1.4" />
-    <text x="410" y="269" class="mono" font-size="10" font-weight="700" fill="#93C5FD" text-anchor="middle">2p</text>
+  <g class="lang-row" style="animation-delay: 0.40s;">
+    <circle cx="34" cy="243" r="4.5" fill="#A97BFF" />
+    <text x="48" y="247" class="mono" font-size="12.5" font-weight="700" fill="#ECFDF5">Kotlin</text>
+    <text x="164" y="247" class="mono" font-size="12.5" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#A97BFF">█</tspan><tspan fill="#14532D">░░░░░░░░░░░░░░</tspan><tspan fill="#166534">]</tspan></text>
+    <text x="378" y="247" class="mono" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end">  1.0%</text>
+    <rect x="388" y="234" width="44" height="17" rx="2" fill="#052E16" stroke="#16A34A" stroke-width="1" />
+    <text x="410" y="246" class="mono" font-size="10" font-weight="700" fill="#86EFAC" text-anchor="middle">2p</text>
   </g>
-  <g class="lang-row" style="animation-delay: 0.54s;">
-    <circle cx="34" cy="296" r="5" fill="#336790" stroke="#000000" stroke-width="1.5" />
-    <text x="48" y="300" class="mono" font-size="12.5" font-weight="700" fill="#F8FAFC">PLpgSQL</text>
-    <text x="164" y="300" class="mono" font-size="12.5" xml:space="preserve"><tspan fill="#64748B">[</tspan><tspan fill="#336790">█</tspan><tspan fill="#334155">░░░░░░░░░░░░░░</tspan><tspan fill="#64748B">]</tspan></text>
-    <text x="378" y="300" class="mono" font-size="12" font-weight="700" fill="#FACC15" text-anchor="end">  0.6%</text>
-    <rect x="388" y="287" width="44" height="17" rx="3" fill="#1E293B" stroke="#000000" stroke-width="1.4" />
-    <text x="410" y="299" class="mono" font-size="10" font-weight="700" fill="#93C5FD" text-anchor="middle">1p</text>
+  <g class="lang-row" style="animation-delay: 0.48s;">
+    <circle cx="34" cy="274" r="4.5" fill="#336790" />
+    <text x="48" y="278" class="mono" font-size="12.5" font-weight="700" fill="#ECFDF5">PLpgSQL</text>
+    <text x="164" y="278" class="mono" font-size="12.5" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#336790">█</tspan><tspan fill="#14532D">░░░░░░░░░░░░░░</tspan><tspan fill="#166534">]</tspan></text>
+    <text x="378" y="278" class="mono" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end">  0.6%</text>
+    <rect x="388" y="265" width="44" height="17" rx="2" fill="#052E16" stroke="#16A34A" stroke-width="1" />
+    <text x="410" y="277" class="mono" font-size="10" font-weight="700" fill="#86EFAC" text-anchor="middle">1p</text>
   </g>
-  <g class="lang-row" style="animation-delay: 0.63s;">
-    <circle cx="34" cy="326" r="5" fill="#ff3e00" stroke="#000000" stroke-width="1.5" />
-    <text x="48" y="330" class="mono" font-size="12.5" font-weight="700" fill="#F8FAFC">Svelte</text>
-    <text x="164" y="330" class="mono" font-size="12.5" xml:space="preserve"><tspan fill="#64748B">[</tspan><tspan fill="#ff3e00">█</tspan><tspan fill="#334155">░░░░░░░░░░░░░░</tspan><tspan fill="#64748B">]</tspan></text>
-    <text x="378" y="330" class="mono" font-size="12" font-weight="700" fill="#FACC15" text-anchor="end">  0.5%</text>
-    <rect x="388" y="317" width="44" height="17" rx="3" fill="#1E293B" stroke="#000000" stroke-width="1.4" />
-    <text x="410" y="329" class="mono" font-size="10" font-weight="700" fill="#93C5FD" text-anchor="middle">1p</text>
+  <g class="lang-row" style="animation-delay: 0.56s;">
+    <circle cx="34" cy="305" r="4.5" fill="#ff3e00" />
+    <text x="48" y="309" class="mono" font-size="12.5" font-weight="700" fill="#ECFDF5">Svelte</text>
+    <text x="164" y="309" class="mono" font-size="12.5" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#ff3e00">█</tspan><tspan fill="#14532D">░░░░░░░░░░░░░░</tspan><tspan fill="#166534">]</tspan></text>
+    <text x="378" y="309" class="mono" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end">  0.5%</text>
+    <rect x="388" y="296" width="44" height="17" rx="2" fill="#052E16" stroke="#16A34A" stroke-width="1" />
+    <text x="410" y="308" class="mono" font-size="10" font-weight="700" fill="#86EFAC" text-anchor="middle">1p</text>
+  </g>
+  <g class="lang-row" style="animation-delay: 0.64s;">
+    <circle cx="34" cy="336" r="4.5" fill="#00ADD8" />
+    <text x="48" y="340" class="mono" font-size="12.5" font-weight="700" fill="#ECFDF5">Go</text>
+    <text x="164" y="340" class="mono" font-size="12.5" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#00ADD8">█</tspan><tspan fill="#14532D">░░░░░░░░░░░░░░</tspan><tspan fill="#166534">]</tspan></text>
+    <text x="378" y="340" class="mono" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end">  0.5%</text>
+    <rect x="388" y="327" width="44" height="17" rx="2" fill="#052E16" stroke="#16A34A" stroke-width="1" />
+    <text x="410" y="339" class="mono" font-size="10" font-weight="700" fill="#86EFAC" text-anchor="middle">1p</text>
   </g>
   <g class="lang-row" style="animation-delay: 0.72s;">
-    <circle cx="34" cy="356" r="5" fill="#00ADD8" stroke="#000000" stroke-width="1.5" />
-    <text x="48" y="360" class="mono" font-size="12.5" font-weight="700" fill="#F8FAFC">Go</text>
-    <text x="164" y="360" class="mono" font-size="12.5" xml:space="preserve"><tspan fill="#64748B">[</tspan><tspan fill="#00ADD8">█</tspan><tspan fill="#334155">░░░░░░░░░░░░░░</tspan><tspan fill="#64748B">]</tspan></text>
-    <text x="378" y="360" class="mono" font-size="12" font-weight="700" fill="#FACC15" text-anchor="end">  0.5%</text>
-    <rect x="388" y="347" width="44" height="17" rx="3" fill="#1E293B" stroke="#000000" stroke-width="1.4" />
-    <text x="410" y="359" class="mono" font-size="10" font-weight="700" fill="#93C5FD" text-anchor="middle">1p</text>
-  </g>
-  <g class="lang-row" style="animation-delay: 0.81s;">
-    <circle cx="34" cy="386" r="5" fill="#dea584" stroke="#000000" stroke-width="1.5" />
-    <text x="48" y="390" class="mono" font-size="12.5" font-weight="700" fill="#F8FAFC">Rust</text>
-    <text x="164" y="390" class="mono" font-size="12.5" xml:space="preserve"><tspan fill="#64748B">[</tspan><tspan fill="#dea584">█</tspan><tspan fill="#334155">░░░░░░░░░░░░░░</tspan><tspan fill="#64748B">]</tspan></text>
-    <text x="378" y="390" class="mono" font-size="12" font-weight="700" fill="#FACC15" text-anchor="end">  0.3%</text>
-    <rect x="388" y="377" width="44" height="17" rx="3" fill="#1E293B" stroke="#000000" stroke-width="1.4" />
-    <text x="410" y="389" class="mono" font-size="10" font-weight="700" fill="#93C5FD" text-anchor="middle">1p</text>
+    <circle cx="34" cy="367" r="4.5" fill="#dea584" />
+    <text x="48" y="371" class="mono" font-size="12.5" font-weight="700" fill="#ECFDF5">Rust</text>
+    <text x="164" y="371" class="mono" font-size="12.5" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#dea584">█</tspan><tspan fill="#14532D">░░░░░░░░░░░░░░</tspan><tspan fill="#166534">]</tspan></text>
+    <text x="378" y="371" class="mono" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end">  0.3%</text>
+    <rect x="388" y="358" width="44" height="17" rx="2" fill="#052E16" stroke="#16A34A" stroke-width="1" />
+    <text x="410" y="370" class="mono" font-size="10" font-weight="700" fill="#86EFAC" text-anchor="middle">1p</text>
   </g>
 
-  <!-- Footer legend inside left panel -->
-  <text x="28" y="424" class="mono" font-size="10" fill="#64748B">Legenda: [█] proporção em código  •  [Np] nº de projetos com a linguagem</text>
+  <text x="28" y="394" class="mono" font-size="10" fill="#4ADE80" opacity="0.7">[█] proporção  •  [Np] repositórios</text>
 
-  <!-- ==================== RIGHT PANEL: STATS + ASCII HEATMAP ==================== -->
-  <rect x="472" y="56" width="414" height="386" rx="4" fill="#000000" />
-  <rect x="468" y="52" width="414" height="386" rx="4" fill="url(#panel-grad)" stroke="#000000" stroke-width="3.5" />
-  <rect x="470" y="54" width="410" height="382" rx="3" fill="url(#halftone-stats)" />
+  <!-- ==================== RIGHT PANEL: STATS + ASCII RADAR ==================== -->
+  <rect x="468" y="10" width="422" height="400" rx="6" fill="url(#term-panel)" stroke="#00FF66" stroke-width="2" />
+  <rect x="470" y="12" width="418" height="396" rx="5" fill="url(#scanlines-stats)" />
 
-  <!-- Panel Header -->
-  <rect x="481" y="65" width="388" height="28" fill="#000000" />
-  <rect x="478" y="62" width="388" height="28" fill="#F43F5E" stroke="#000000" stroke-width="2.5" />
-  <text x="490" y="81" class="comic-title" font-size="15" fill="#FFFFFF">🔥 DIÁRIO DE BATALHA</text>
-  <text x="856" y="80" class="mono" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="end">ÚLTIMO ANO</text>
+  <text x="486" y="42" class="mono" font-size="13.5" font-weight="700" fill="#00FF66" filter="url(#green-glow)">&gt; ATIVIDADE</text>
+  <text x="872" y="42" class="mono" font-size="10.5" fill="#86EFAC" text-anchor="end">21/12/2026 23:29 BRT</text>
+  <line x1="484" y1="54" x2="874" y2="54" stroke="#166534" stroke-width="1.2" />
 
-  <!-- 2x2 Comic Stat Boxes -->
-  <!-- Box 1: Contributions -->
-  <rect x="483" y="107" width="186" height="58" rx="3" fill="#000000" />
-  <rect x="480" y="104" width="186" height="58" rx="3" fill="#172554" stroke="#000000" stroke-width="2.5" />
-  <text x="492" y="122" class="mono" font-size="10.5" font-weight="700" fill="#93C5FD">CONTRIBUIÇÕES</text>
-  <text x="492" y="150" class="comic-title" font-size="25" fill="#FACC15">1.705</text>
+  <!-- 2x2 Metric Boxes -->
+  <rect x="484" y="72" width="188" height="62" rx="4" fill="#031A0F" stroke="#16A34A" stroke-width="1.6" />
+  <text x="498" y="92" class="mono" font-size="10.5" font-weight="700" fill="#86EFAC">CONTRIBUIÇÕES (1 ANO)</text>
+  <text x="498" y="122" class="stat-num" font-size="24" fill="#00FF66" filter="url(#green-glow)">1.707</text>
 
-  <!-- Box 2: Total Repositories -->
-  <rect x="683" y="107" width="186" height="58" rx="3" fill="#000000" />
-  <rect x="680" y="104" width="186" height="58" rx="3" fill="#172554" stroke="#000000" stroke-width="2.5" />
-  <text x="692" y="122" class="mono" font-size="10.5" font-weight="700" fill="#93C5FD">PROJETOS ATIVOS</text>
-  <text x="692" y="150" class="comic-title" font-size="25" fill="#38BDF8">38</text>
+  <rect x="686" y="72" width="188" height="62" rx="4" fill="#031A0F" stroke="#16A34A" stroke-width="1.6" />
+  <text x="700" y="92" class="mono" font-size="10.5" font-weight="700" fill="#86EFAC">REPOSITÓRIOS</text>
+  <text x="700" y="122" class="stat-num" font-size="24" fill="#4ADE80">38</text>
 
-  <!-- Box 3: Streak -->
-  <rect x="483" y="177" width="186" height="58" rx="3" fill="#000000" />
-  <rect x="480" y="174" width="186" height="58" rx="3" fill="#172554" stroke="#000000" stroke-width="2.5" />
-  <text x="492" y="192" class="mono" font-size="10.5" font-weight="700" fill="#93C5FD">SEQUÊNCIA (RECORDE)</text>
-  <text x="492" y="220" class="comic-title" font-size="22" fill="#34D399">3d <tspan font-size="14" fill="#A7F3D0">(27d max)</tspan></text>
+  <rect x="484" y="148" width="188" height="62" rx="4" fill="#031A0F" stroke="#16A34A" stroke-width="1.6" />
+  <text x="498" y="168" class="mono" font-size="10.5" font-weight="700" fill="#86EFAC">SEQUÊNCIA</text>
+  <text x="498" y="198" class="stat-num" font-size="21" fill="#00FF66">3d <tspan font-size="13" fill="#86EFAC">(máx 27d)</tspan></text>
 
-  <!-- Box 4: Unique Languages -->
-  <rect x="683" y="177" width="186" height="58" rx="3" fill="#000000" />
-  <rect x="680" y="174" width="186" height="58" rx="3" fill="#172554" stroke="#000000" stroke-width="2.5" />
-  <text x="692" y="192" class="mono" font-size="10.5" font-weight="700" fill="#93C5FD">LINGUAGENS</text>
-  <text x="692" y="220" class="comic-title" font-size="25" fill="#F43F5E">14</text>
+  <rect x="686" y="148" width="188" height="62" rx="4" fill="#031A0F" stroke="#16A34A" stroke-width="1.6" />
+  <text x="700" y="168" class="mono" font-size="10.5" font-weight="700" fill="#86EFAC">LINGUAGENS</text>
+  <text x="700" y="198" class="stat-num" font-size="24" fill="#4ADE80">14</text>
 
-  <!-- ASCII Heatmap Container -->
-  <rect x="483" y="249" width="386" height="148" rx="3" fill="#000000" />
-  <rect x="480" y="246" width="386" height="148" rx="3" fill="#090D16" stroke="#38BDF8" stroke-width="2" />
-  <text x="492" y="264" class="mono" font-size="10.5" font-weight="700" fill="#38BDF8">RADAR ASCII DE ATIVIDADE (20 SEMANAS)</text>
-  <text x="492" y="286" class="mono" font-size="9.5" fill="#64748B">Dom</text>
-  <text x="492" y="318" class="mono" font-size="9.5" fill="#64748B">Ter</text>
-  <text x="492" y="350" class="mono" font-size="9.5" fill="#64748B">Qui</text>
-  <text x="492" y="382" class="mono" font-size="9.5" fill="#64748B">Sáb</text>
+  <!-- ASCII Activity Heatmap -->
+  <rect x="484" y="226" width="390" height="150" rx="4" fill="#020A06" stroke="#16A34A" stroke-width="1.5" />
+  <text x="496" y="244" class="mono" font-size="10.5" font-weight="700" fill="#00FF66">ÚLTIMAS 20 SEMANAS</text>
+  <text x="496" y="264" class="mono" font-size="9.5" fill="#4ADE80" opacity="0.7">Dom</text>
+  <text x="496" y="296" class="mono" font-size="9.5" fill="#4ADE80" opacity="0.7">Ter</text>
+  <text x="496" y="328" class="mono" font-size="9.5" fill="#4ADE80" opacity="0.7">Qui</text>
+  <text x="496" y="360" class="mono" font-size="9.5" fill="#4ADE80" opacity="0.7">Sáb</text>
 
-  <text x="534.0" y="286" class="mono" font-size="13" fill="#4ADE80" text-anchor="middle">▓</text>
-  <text x="534.0" y="302" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
-  <text x="534.0" y="318" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="534.0" y="334" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
-  <text x="534.0" y="350" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="534.0" y="366" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="534.0" y="382" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
-  <text x="550.5" y="286" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="550.5" y="302" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="550.5" y="318" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
-  <text x="550.5" y="334" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="550.5" y="350" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="550.5" y="366" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="550.5" y="382" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="567.0" y="286" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
-  <text x="567.0" y="302" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="567.0" y="318" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="567.0" y="334" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="567.0" y="350" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="567.0" y="366" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="567.0" y="382" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="583.5" y="286" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="583.5" y="302" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="583.5" y="318" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="583.5" y="334" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="583.5" y="350" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="583.5" y="366" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="583.5" y="382" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="600.0" y="286" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
-  <text x="600.0" y="302" class="mono" font-size="13" fill="#4ADE80" text-anchor="middle">▓</text>
-  <text x="600.0" y="318" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="600.0" y="334" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="600.0" y="350" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="600.0" y="366" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="600.0" y="382" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="616.5" y="286" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
-  <text x="616.5" y="302" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
-  <text x="616.5" y="318" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="616.5" y="334" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="616.5" y="350" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="616.5" y="366" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="616.5" y="382" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="633.0" y="286" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="633.0" y="302" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="633.0" y="318" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="633.0" y="334" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="633.0" y="350" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="633.0" y="366" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="633.0" y="382" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="649.5" y="286" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="649.5" y="302" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="649.5" y="318" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="649.5" y="334" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="649.5" y="350" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="649.5" y="366" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="649.5" y="382" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
-  <text x="666.0" y="286" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="666.0" y="302" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="666.0" y="318" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="666.0" y="334" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="666.0" y="350" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="666.0" y="366" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="666.0" y="382" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="682.5" y="286" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="682.5" y="302" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="682.5" y="318" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="682.5" y="334" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="682.5" y="350" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="682.5" y="366" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="682.5" y="382" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="699.0" y="286" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="699.0" y="302" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="699.0" y="318" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="699.0" y="334" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="699.0" y="350" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="699.0" y="366" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="699.0" y="382" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="715.5" y="286" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="715.5" y="302" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="715.5" y="318" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="715.5" y="334" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="715.5" y="350" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="715.5" y="366" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="715.5" y="382" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="732.0" y="286" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="732.0" y="302" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="732.0" y="318" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="732.0" y="334" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="732.0" y="350" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="732.0" y="366" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="732.0" y="382" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="748.5" y="286" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="748.5" y="302" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="748.5" y="318" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="748.5" y="334" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="748.5" y="350" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="748.5" y="366" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="748.5" y="382" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="765.0" y="286" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="765.0" y="302" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="765.0" y="318" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="765.0" y="334" class="mono" font-size="13" fill="#4ADE80" text-anchor="middle">▓</text>
-  <text x="765.0" y="350" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
-  <text x="765.0" y="366" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="765.0" y="382" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="781.5" y="286" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="781.5" y="302" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="781.5" y="318" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="781.5" y="334" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="781.5" y="350" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
-  <text x="781.5" y="366" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
-  <text x="781.5" y="382" class="mono" font-size="13" fill="#4ADE80" text-anchor="middle">▓</text>
-  <text x="798.0" y="286" class="mono" font-size="13" fill="#4ADE80" text-anchor="middle">▓</text>
-  <text x="798.0" y="302" class="mono" font-size="13" fill="#4ADE80" text-anchor="middle">▓</text>
-  <text x="798.0" y="318" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="798.0" y="334" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
-  <text x="798.0" y="350" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="798.0" y="366" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="798.0" y="382" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="814.5" y="286" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="814.5" y="302" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="814.5" y="318" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="814.5" y="334" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="814.5" y="350" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="814.5" y="366" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="814.5" y="382" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="831.0" y="286" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="831.0" y="302" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="831.0" y="318" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="831.0" y="334" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="831.0" y="350" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="831.0" y="366" class="mono" font-size="13" fill="#334155" text-anchor="middle">·</text>
-  <text x="831.0" y="382" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
-  <text x="847.5" y="286" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
-  <text x="847.5" y="302" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
-
-  <!-- Bottom note + Mini Comic Starburst -->
-  <text x="482" y="421" class="mono" font-size="10" fill="#94A3B8">Intensidade: <tspan fill="#334155">·</tspan> <tspan fill="#15803D">░</tspan> <tspan fill="#22C55E">▒</tspan> <tspan fill="#4ADE80">▓</tspan> <tspan fill="#FACC15">█</tspan>  •  Sigilo privado garantido</text>
-
-  <g class="live-burst">
-    <polygon points="844,390 852,404 868,400 860,414 872,426 856,426 844,438 836,426 820,426 828,414 820,400 836,404" fill="#FACC15" stroke="#000000" stroke-width="2" />
-    <text x="844" y="418" class="comic-title" font-size="10.5" fill="#0B0F19" text-anchor="middle">LIVE!</text>
+  <g filter="url(#green-glow)">
+  <text x="534.0" y="264" class="mono" font-size="13" fill="#4ADE80" text-anchor="middle">▓</text>
+  <text x="534.0" y="280" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
+  <text x="534.0" y="296" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="534.0" y="312" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
+  <text x="534.0" y="328" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="534.0" y="344" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="534.0" y="360" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
+  <text x="550.5" y="264" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="550.5" y="280" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="550.5" y="296" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
+  <text x="550.5" y="312" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="550.5" y="328" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="550.5" y="344" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="550.5" y="360" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="567.0" y="264" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
+  <text x="567.0" y="280" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="567.0" y="296" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="567.0" y="312" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="567.0" y="328" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="567.0" y="344" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="567.0" y="360" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="583.5" y="264" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="583.5" y="280" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="583.5" y="296" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="583.5" y="312" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="583.5" y="328" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="583.5" y="344" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="583.5" y="360" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="600.0" y="264" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
+  <text x="600.0" y="280" class="mono" font-size="13" fill="#4ADE80" text-anchor="middle">▓</text>
+  <text x="600.0" y="296" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="600.0" y="312" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="600.0" y="328" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="600.0" y="344" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="600.0" y="360" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="616.5" y="264" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
+  <text x="616.5" y="280" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
+  <text x="616.5" y="296" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="616.5" y="312" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="616.5" y="328" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="616.5" y="344" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="616.5" y="360" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="633.0" y="264" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="633.0" y="280" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="633.0" y="296" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="633.0" y="312" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="633.0" y="328" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="633.0" y="344" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="633.0" y="360" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="649.5" y="264" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="649.5" y="280" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="649.5" y="296" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="649.5" y="312" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="649.5" y="328" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="649.5" y="344" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="649.5" y="360" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
+  <text x="666.0" y="264" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="666.0" y="280" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="666.0" y="296" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="666.0" y="312" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="666.0" y="328" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="666.0" y="344" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="666.0" y="360" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="682.5" y="264" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="682.5" y="280" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="682.5" y="296" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="682.5" y="312" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="682.5" y="328" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="682.5" y="344" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="682.5" y="360" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="699.0" y="264" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="699.0" y="280" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="699.0" y="296" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="699.0" y="312" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="699.0" y="328" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="699.0" y="344" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="699.0" y="360" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="715.5" y="264" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="715.5" y="280" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="715.5" y="296" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="715.5" y="312" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="715.5" y="328" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="715.5" y="344" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="715.5" y="360" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="732.0" y="264" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="732.0" y="280" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="732.0" y="296" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="732.0" y="312" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="732.0" y="328" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="732.0" y="344" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="732.0" y="360" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="748.5" y="264" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="748.5" y="280" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="748.5" y="296" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="748.5" y="312" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="748.5" y="328" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="748.5" y="344" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="748.5" y="360" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="765.0" y="264" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="765.0" y="280" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="765.0" y="296" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="765.0" y="312" class="mono" font-size="13" fill="#4ADE80" text-anchor="middle">▓</text>
+  <text x="765.0" y="328" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
+  <text x="765.0" y="344" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="765.0" y="360" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="781.5" y="264" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="781.5" y="280" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="781.5" y="296" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="781.5" y="312" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="781.5" y="328" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
+  <text x="781.5" y="344" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
+  <text x="781.5" y="360" class="mono" font-size="13" fill="#4ADE80" text-anchor="middle">▓</text>
+  <text x="798.0" y="264" class="mono" font-size="13" fill="#4ADE80" text-anchor="middle">▓</text>
+  <text x="798.0" y="280" class="mono" font-size="13" fill="#4ADE80" text-anchor="middle">▓</text>
+  <text x="798.0" y="296" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="798.0" y="312" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
+  <text x="798.0" y="328" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="798.0" y="344" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="798.0" y="360" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="814.5" y="264" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="814.5" y="280" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="814.5" y="296" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="814.5" y="312" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="814.5" y="328" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="814.5" y="344" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="814.5" y="360" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="831.0" y="264" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="831.0" y="280" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="831.0" y="296" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="831.0" y="312" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="831.0" y="328" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="831.0" y="344" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="831.0" y="360" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
+  <text x="847.5" y="264" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
+  <text x="847.5" y="280" class="mono" font-size="13" fill="#22C55E" text-anchor="middle">▒</text>
   </g>
+
+  <text x="486" y="394" class="mono" font-size="10" fill="#4ADE80" opacity="0.75">Intensidade: <tspan fill="#14532D">·</tspan> <tspan fill="#15803D">░</tspan> <tspan fill="#22C55E">▒</tspan> <tspan fill="#4ADE80">▓</tspan> <tspan fill="#00FF66">█</tspan></text>
 </svg>
