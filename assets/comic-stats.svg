@@ -154,7 +154,7 @@
     <circle cx="34" cy="88" r="4.5" fill="#3178c6" class="dot-pulse" style="animation-delay: 0.00s;" />
     <text x="48" y="92" class="mono" font-size="12.5" font-weight="700" fill="#ECFDF5">TypeScript</text>
     <text x="164" y="92" class="mono bar-shimmer" font-size="12.5" style="animation-delay: 0.00s;" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#3178c6" filter="url(#green-glow)">████████████</tspan><tspan fill="#14532D">░░░</tspan><tspan fill="#166534">]</tspan></text>
-    <text x="378" y="92" class="mono pct-pulse" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end" style="animation-delay: 0.00s;"> 79.1%</text>
+    <text x="378" y="92" class="mono pct-pulse" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end" style="animation-delay: 0.00s;"> 78.9%</text>
     <rect x="388" y="79" width="44" height="17" rx="2" fill="#052E16" stroke="#16A34A" stroke-width="1" />
     <text x="410" y="91" class="mono" font-size="10" font-weight="700" fill="#86EFAC" text-anchor="middle">26p</text>
   </g>
@@ -163,7 +163,7 @@
     <circle cx="34" cy="119" r="4.5" fill="#f1e05a" class="dot-pulse" style="animation-delay: 0.38s;" />
     <text x="48" y="123" class="mono" font-size="12.5" font-weight="700" fill="#ECFDF5">JavaScript</text>
     <text x="164" y="123" class="mono bar-shimmer" font-size="12.5" style="animation-delay: 0.38s;" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#f1e05a" filter="url(#green-glow)">█</tspan><tspan fill="#14532D">░░░░░░░░░░░░░░</tspan><tspan fill="#166534">]</tspan></text>
-    <text x="378" y="123" class="mono pct-pulse" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end" style="animation-delay: 0.38s;">  8.4%</text>
+    <text x="378" y="123" class="mono pct-pulse" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end" style="animation-delay: 0.38s;">  8.5%</text>
     <rect x="388" y="110" width="44" height="17" rx="2" fill="#052E16" stroke="#16A34A" stroke-width="1" />
     <text x="410" y="122" class="mono" font-size="10" font-weight="700" fill="#86EFAC" text-anchor="middle">32p</text>
   </g>
@@ -172,7 +172,7 @@
     <circle cx="34" cy="150" r="4.5" fill="#e34c26" class="dot-pulse" style="animation-delay: 0.76s;" />
     <text x="48" y="154" class="mono" font-size="12.5" font-weight="700" fill="#ECFDF5">HTML</text>
     <text x="164" y="154" class="mono bar-shimmer" font-size="12.5" style="animation-delay: 0.76s;" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#e34c26" filter="url(#green-glow)">█</tspan><tspan fill="#14532D">░░░░░░░░░░░░░░</tspan><tspan fill="#166534">]</tspan></text>
-    <text x="378" y="154" class="mono pct-pulse" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end" style="animation-delay: 0.76s;">  4.3%</text>
+    <text x="378" y="154" class="mono pct-pulse" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end" style="animation-delay: 0.76s;">  4.2%</text>
     <rect x="388" y="141" width="44" height="17" rx="2" fill="#052E16" stroke="#16A34A" stroke-width="1" />
     <text x="410" y="153" class="mono" font-size="10" font-weight="700" fill="#86EFAC" text-anchor="middle">32p</text>
   </g>
@@ -199,7 +199,7 @@
     <circle cx="34" cy="243" r="4.5" fill="#A97BFF" class="dot-pulse" style="animation-delay: 1.90s;" />
     <text x="48" y="247" class="mono" font-size="12.5" font-weight="700" fill="#ECFDF5">Kotlin</text>
     <text x="164" y="247" class="mono bar-shimmer" font-size="12.5" style="animation-delay: 1.90s;" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#A97BFF" filter="url(#green-glow)">█</tspan><tspan fill="#14532D">░░░░░░░░░░░░░░</tspan><tspan fill="#166534">]</tspan></text>
-    <text x="378" y="247" class="mono pct-pulse" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end" style="animation-delay: 1.90s;">  1.0%</text>
+    <text x="378" y="247" class="mono pct-pulse" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end" style="animation-delay: 1.90s;">  0.9%</text>
     <rect x="388" y="234" width="44" height="17" rx="2" fill="#052E16" stroke="#16A34A" stroke-width="1" />
     <text x="410" y="246" class="mono" font-size="10" font-weight="700" fill="#86EFAC" text-anchor="middle">2p</text>
   </g>
@@ -223,19 +223,19 @@
   </g>
   <g class="lang-row" style="animation-delay: 0.64s;">
     <rect x="24" y="324" width="414" height="23" rx="3" fill="#00FF66" class="row-glow" style="animation-delay: 3.04s;" />
-    <circle cx="34" cy="336" r="4.5" fill="#00ADD8" class="dot-pulse" style="animation-delay: 3.04s;" />
-    <text x="48" y="340" class="mono" font-size="12.5" font-weight="700" fill="#ECFDF5">Go</text>
-    <text x="164" y="340" class="mono bar-shimmer" font-size="12.5" style="animation-delay: 3.04s;" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#00ADD8" filter="url(#green-glow)">█</tspan><tspan fill="#14532D">░░░░░░░░░░░░░░</tspan><tspan fill="#166534">]</tspan></text>
+    <circle cx="34" cy="336" r="4.5" fill="#dea584" class="dot-pulse" style="animation-delay: 3.04s;" />
+    <text x="48" y="340" class="mono" font-size="12.5" font-weight="700" fill="#ECFDF5">Rust</text>
+    <text x="164" y="340" class="mono bar-shimmer" font-size="12.5" style="animation-delay: 3.04s;" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#dea584" filter="url(#green-glow)">█</tspan><tspan fill="#14532D">░░░░░░░░░░░░░░</tspan><tspan fill="#166534">]</tspan></text>
     <text x="378" y="340" class="mono pct-pulse" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end" style="animation-delay: 3.04s;">  0.5%</text>
     <rect x="388" y="327" width="44" height="17" rx="2" fill="#052E16" stroke="#16A34A" stroke-width="1" />
     <text x="410" y="339" class="mono" font-size="10" font-weight="700" fill="#86EFAC" text-anchor="middle">1p</text>
   </g>
   <g class="lang-row" style="animation-delay: 0.72s;">
     <rect x="24" y="355" width="414" height="23" rx="3" fill="#00FF66" class="row-glow" style="animation-delay: 3.42s;" />
-    <circle cx="34" cy="367" r="4.5" fill="#dea584" class="dot-pulse" style="animation-delay: 3.42s;" />
-    <text x="48" y="371" class="mono" font-size="12.5" font-weight="700" fill="#ECFDF5">Rust</text>
-    <text x="164" y="371" class="mono bar-shimmer" font-size="12.5" style="animation-delay: 3.42s;" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#dea584" filter="url(#green-glow)">█</tspan><tspan fill="#14532D">░░░░░░░░░░░░░░</tspan><tspan fill="#166534">]</tspan></text>
-    <text x="378" y="371" class="mono pct-pulse" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end" style="animation-delay: 3.42s;">  0.3%</text>
+    <circle cx="34" cy="367" r="4.5" fill="#00ADD8" class="dot-pulse" style="animation-delay: 3.42s;" />
+    <text x="48" y="371" class="mono" font-size="12.5" font-weight="700" fill="#ECFDF5">Go</text>
+    <text x="164" y="371" class="mono bar-shimmer" font-size="12.5" style="animation-delay: 3.42s;" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#00ADD8" filter="url(#green-glow)">█</tspan><tspan fill="#14532D">░░░░░░░░░░░░░░</tspan><tspan fill="#166534">]</tspan></text>
+    <text x="378" y="371" class="mono pct-pulse" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end" style="animation-delay: 3.42s;">  0.5%</text>
     <rect x="388" y="358" width="44" height="17" rx="2" fill="#052E16" stroke="#16A34A" stroke-width="1" />
     <text x="410" y="370" class="mono" font-size="10" font-weight="700" fill="#86EFAC" text-anchor="middle">1p</text>
   </g>
@@ -248,7 +248,7 @@
 
   <text x="486" y="42" class="mono" font-size="13.5" font-weight="700" fill="#00FF66" filter="url(#green-glow)">&gt; ATIVIDADE<tspan class="cursor">_</tspan></text>
   <circle cx="722" cy="38" r="3.5" fill="#00FF66" class="live-led" filter="url(#green-glow)" />
-  <text x="872" y="42" class="mono" font-size="10.5" fill="#86EFAC" text-anchor="end">22/12/2026 06:49 BRT</text>
+  <text x="872" y="42" class="mono" font-size="10.5" fill="#86EFAC" text-anchor="end">22/12/2026 14:22 BRT</text>
   <line x1="484" y1="54" x2="874" y2="54" stroke="#166534" stroke-width="1.2" />
 
   <!-- Varredura CRT contínua no painel direito -->
@@ -259,7 +259,7 @@
   <!-- 2x2 Metric Boxes -->
   <rect x="484" y="72" width="188" height="62" rx="4" fill="#031A0F" stroke="#16A34A" stroke-width="1.6" />
   <text x="498" y="92" class="mono" font-size="10.5" font-weight="700" fill="#86EFAC">CONTRIBUIÇÕES (1 ANO)</text>
-  <text x="498" y="122" class="stat-num" font-size="24" fill="#00FF66" filter="url(#green-glow)">1.710</text>
+  <text x="498" y="122" class="stat-num" font-size="24" fill="#00FF66" filter="url(#green-glow)">1.726</text>
 
   <rect x="686" y="72" width="188" height="62" rx="4" fill="#031A0F" stroke="#16A34A" stroke-width="1.6" />
   <text x="700" y="92" class="mono" font-size="10.5" font-weight="700" fill="#86EFAC">REPOSITÓRIOS</text>
@@ -267,7 +267,7 @@
 
   <rect x="484" y="148" width="188" height="62" rx="4" fill="#031A0F" stroke="#16A34A" stroke-width="1.6" />
   <text x="498" y="168" class="mono" font-size="10.5" font-weight="700" fill="#86EFAC">SEQUÊNCIA</text>
-  <text x="498" y="198" class="stat-num" font-size="21" fill="#00FF66">3d <tspan font-size="13" fill="#86EFAC">(máx 27d)</tspan></text>
+  <text x="498" y="198" class="stat-num" font-size="21" fill="#00FF66">4d <tspan font-size="13" fill="#86EFAC">(máx 27d)</tspan></text>
 
   <rect x="686" y="148" width="188" height="62" rx="4" fill="#031A0F" stroke="#16A34A" stroke-width="1.6" />
   <text x="700" y="168" class="mono" font-size="10.5" font-weight="700" fill="#86EFAC">LINGUAGENS</text>
@@ -417,7 +417,7 @@
   <text x="831.0" y="360" class="mono warm-cell" font-size="13" fill="#22C55E" text-anchor="middle" style="animation-delay:2.24s;">▒</text>
   <text x="847.5" y="264" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
   <text x="847.5" y="280" class="mono warm-cell" font-size="13" fill="#22C55E" text-anchor="middle" style="animation-delay:1.36s;">▒</text>
-  <text x="847.5" y="296" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="847.5" y="296" class="mono warm-cell" font-size="13" fill="#22C55E" text-anchor="middle" style="animation-delay:1.59s;">▒</text>
   </g>
 
   <text x="486" y="394" class="mono" font-size="10" fill="#4ADE80" opacity="0.75">Intensidade: <tspan fill="#14532D">·</tspan> <tspan fill="#15803D">░</tspan> <tspan fill="#22C55E">▒</tspan> <tspan fill="#4ADE80">▓</tspan> <tspan fill="#00FF66">█</tspan></text>
