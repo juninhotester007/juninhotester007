@@ -154,7 +154,7 @@
     <circle cx="34" cy="88" r="4.5" fill="#3178c6" class="dot-pulse" style="animation-delay: 0.00s;" />
     <text x="48" y="92" class="mono" font-size="12.5" font-weight="700" fill="#ECFDF5">TypeScript</text>
     <text x="164" y="92" class="mono bar-shimmer" font-size="12.5" style="animation-delay: 0.00s;" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#3178c6" filter="url(#green-glow)">████████████</tspan><tspan fill="#14532D">░░░</tspan><tspan fill="#166534">]</tspan></text>
-    <text x="378" y="92" class="mono pct-pulse" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end" style="animation-delay: 0.00s;"> 78.9%</text>
+    <text x="378" y="92" class="mono pct-pulse" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end" style="animation-delay: 0.00s;"> 78.8%</text>
     <rect x="388" y="79" width="44" height="17" rx="2" fill="#052E16" stroke="#16A34A" stroke-width="1" />
     <text x="410" y="91" class="mono" font-size="10" font-weight="700" fill="#86EFAC" text-anchor="middle">26p</text>
   </g>
@@ -214,18 +214,18 @@
   </g>
   <g class="lang-row" style="animation-delay: 0.56s;">
     <rect x="24" y="293" width="414" height="23" rx="3" fill="#00FF66" class="row-glow" style="animation-delay: 2.66s;" />
-    <circle cx="34" cy="305" r="4.5" fill="#ff3e00" class="dot-pulse" style="animation-delay: 2.66s;" />
-    <text x="48" y="309" class="mono" font-size="12.5" font-weight="700" fill="#ECFDF5">Svelte</text>
-    <text x="164" y="309" class="mono bar-shimmer" font-size="12.5" style="animation-delay: 2.66s;" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#ff3e00" filter="url(#green-glow)">█</tspan><tspan fill="#14532D">░░░░░░░░░░░░░░</tspan><tspan fill="#166534">]</tspan></text>
-    <text x="378" y="309" class="mono pct-pulse" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end" style="animation-delay: 2.66s;">  0.5%</text>
+    <circle cx="34" cy="305" r="4.5" fill="#dea584" class="dot-pulse" style="animation-delay: 2.66s;" />
+    <text x="48" y="309" class="mono" font-size="12.5" font-weight="700" fill="#ECFDF5">Rust</text>
+    <text x="164" y="309" class="mono bar-shimmer" font-size="12.5" style="animation-delay: 2.66s;" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#dea584" filter="url(#green-glow)">█</tspan><tspan fill="#14532D">░░░░░░░░░░░░░░</tspan><tspan fill="#166534">]</tspan></text>
+    <text x="378" y="309" class="mono pct-pulse" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end" style="animation-delay: 2.66s;">  0.6%</text>
     <rect x="388" y="296" width="44" height="17" rx="2" fill="#052E16" stroke="#16A34A" stroke-width="1" />
     <text x="410" y="308" class="mono" font-size="10" font-weight="700" fill="#86EFAC" text-anchor="middle">1p</text>
   </g>
   <g class="lang-row" style="animation-delay: 0.64s;">
     <rect x="24" y="324" width="414" height="23" rx="3" fill="#00FF66" class="row-glow" style="animation-delay: 3.04s;" />
-    <circle cx="34" cy="336" r="4.5" fill="#dea584" class="dot-pulse" style="animation-delay: 3.04s;" />
-    <text x="48" y="340" class="mono" font-size="12.5" font-weight="700" fill="#ECFDF5">Rust</text>
-    <text x="164" y="340" class="mono bar-shimmer" font-size="12.5" style="animation-delay: 3.04s;" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#dea584" filter="url(#green-glow)">█</tspan><tspan fill="#14532D">░░░░░░░░░░░░░░</tspan><tspan fill="#166534">]</tspan></text>
+    <circle cx="34" cy="336" r="4.5" fill="#ff3e00" class="dot-pulse" style="animation-delay: 3.04s;" />
+    <text x="48" y="340" class="mono" font-size="12.5" font-weight="700" fill="#ECFDF5">Svelte</text>
+    <text x="164" y="340" class="mono bar-shimmer" font-size="12.5" style="animation-delay: 3.04s;" xml:space="preserve"><tspan fill="#166534">[</tspan><tspan fill="#ff3e00" filter="url(#green-glow)">█</tspan><tspan fill="#14532D">░░░░░░░░░░░░░░</tspan><tspan fill="#166534">]</tspan></text>
     <text x="378" y="340" class="mono pct-pulse" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end" style="animation-delay: 3.04s;">  0.5%</text>
     <rect x="388" y="327" width="44" height="17" rx="2" fill="#052E16" stroke="#16A34A" stroke-width="1" />
     <text x="410" y="339" class="mono" font-size="10" font-weight="700" fill="#86EFAC" text-anchor="middle">1p</text>
@@ -248,7 +248,7 @@
 
   <text x="486" y="42" class="mono" font-size="13.5" font-weight="700" fill="#00FF66" filter="url(#green-glow)">&gt; ATIVIDADE<tspan class="cursor">_</tspan></text>
   <circle cx="722" cy="38" r="3.5" fill="#00FF66" class="live-led" filter="url(#green-glow)" />
-  <text x="872" y="42" class="mono" font-size="10.5" fill="#86EFAC" text-anchor="end">22/12/2026 14:22 BRT</text>
+  <text x="872" y="42" class="mono" font-size="10.5" fill="#86EFAC" text-anchor="end">22/12/2026 19:44 BRT</text>
   <line x1="484" y1="54" x2="874" y2="54" stroke="#166534" stroke-width="1.2" />
 
   <!-- Varredura CRT contínua no painel direito -->
@@ -259,7 +259,7 @@
   <!-- 2x2 Metric Boxes -->
   <rect x="484" y="72" width="188" height="62" rx="4" fill="#031A0F" stroke="#16A34A" stroke-width="1.6" />
   <text x="498" y="92" class="mono" font-size="10.5" font-weight="700" fill="#86EFAC">CONTRIBUIÇÕES (1 ANO)</text>
-  <text x="498" y="122" class="stat-num" font-size="24" fill="#00FF66" filter="url(#green-glow)">1.726</text>
+  <text x="498" y="122" class="stat-num" font-size="24" fill="#00FF66" filter="url(#green-glow)">1.727</text>
 
   <rect x="686" y="72" width="188" height="62" rx="4" fill="#031A0F" stroke="#16A34A" stroke-width="1.6" />
   <text x="700" y="92" class="mono" font-size="10.5" font-weight="700" fill="#86EFAC">REPOSITÓRIOS</text>
