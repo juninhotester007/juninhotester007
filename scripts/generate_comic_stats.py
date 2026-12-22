@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
-"""Gera o painel em quadrinhos com estética terminal verde fósforo + arte ASCII
-animada usando dados reais do GitHub (repositórios públicos + privados,
-sem expor nomes ou código de projetos privados)."""
+"""Gera o painel em estilo terminal verde fósforo + arte ASCII com linguagens e
+estatísticas reais do GitHub (sem expor nomes ou código de projetos)."""
 
 import datetime
 import html
@@ -88,7 +87,7 @@ def graphql_request(query: str, variables: dict) -> dict:
         headers={
             "Authorization": f"Bearer {TOKEN}",
             "Content-Type": "application/json",
-            "User-Agent": "comic-ascii-profile-stats",
+            "User-Agent": "ascii-profile-stats",
         },
         method="POST",
     )
@@ -179,21 +178,12 @@ def fetch_all_data() -> dict:
             break
 
     print(
-        f"[comic-stats] Repos carregados: {len(repos)} "
-        f"(públicos: {public_count}, privados: {private_count}) | "
-        f"Linguagens únicas: {len(languages)} | "
-        f"Contribuições no ano: {cal['totalContributions']}"
+        f"[stats] Repos: {len(repos)} (públicos: {public_count}, privados: {private_count}) | "
+        f"Linguagens: {len(languages)} | Contribuições: {cal['totalContributions']}"
     )
-    if private_count == 0:
-        print(
-            "[comic-stats] AVISO: 0 repositórios privados lidos. "
-            "Verifique se o METRICS_TOKEN possui o escopo 'repo' marcado."
-        )
 
     return {
         "total_repos": private_count + public_count,
-        "private_repos": private_count,
-        "public_repos": public_count,
         "languages": languages,
         "total_contributions": cal["totalContributions"],
         "current_streak": current_streak,
@@ -222,13 +212,13 @@ def render_svg(stats: dict) -> str:
     unique_langs = len(stats["languages"])
 
     lang_rows_svg = []
-    start_y = 120
-    row_step = 30
+    start_y = 92
+    row_step = 31
 
     if not langs:
         lang_rows_svg.append(
-            '<text x="34" y="150" class="mono" font-size="13" fill="#4ADE80">'
-            'Nenhuma linguagem encontrada ainda.</text>'
+            '<text x="34" y="120" class="mono" font-size="13" fill="#4ADE80">'
+            'Nenhuma linguagem encontrada.</text>'
         )
     else:
         for idx, lang in enumerate(langs):
@@ -241,7 +231,7 @@ def render_svg(stats: dict) -> str:
             repo_label = f"{lang['repos']}p"
             lang_rows_svg.append(
                 f'  <g class="lang-row" style="animation-delay: {delay};">\n'
-                f'    <circle cx="34" cy="{y - 4}" r="4.8" fill="{color}" stroke="#000000" stroke-width="1.3" />\n'
+                f'    <circle cx="34" cy="{y - 4}" r="4.5" fill="{color}" />\n'
                 f'    <text x="48" y="{y}" class="mono" font-size="12.5" font-weight="700" fill="#ECFDF5">{name}</text>\n'
                 f'    <text x="164" y="{y}" class="mono" font-size="12.5" xml:space="preserve">'
                 f'<tspan fill="#166534">[</tspan>'
@@ -249,12 +239,11 @@ def render_svg(stats: dict) -> str:
                 f'<tspan fill="#14532D">{empty}</tspan>'
                 f'<tspan fill="#166534">]</tspan></text>\n'
                 f'    <text x="378" y="{y}" class="mono" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end">{pct_str}</text>\n'
-                f'    <rect x="388" y="{y - 13}" width="44" height="17" rx="2" fill="#052E16" stroke="#16A34A" stroke-width="1.2" />\n'
+                f'    <rect x="388" y="{y - 13}" width="44" height="17" rx="2" fill="#052E16" stroke="#16A34A" stroke-width="1" />\n'
                 f'    <text x="410" y="{y - 1}" class="mono" font-size="10" font-weight="700" fill="#86EFAC" text-anchor="middle">{repo_label}</text>\n'
                 f'  </g>'
             )
 
-    # Radar ASCII verde fósforo das últimas 20 semanas
     level_map = {
         "NONE": ("·", "#14532D", False),
         "FIRST_QUARTILE": ("░", "#15803D", False),
@@ -265,7 +254,7 @@ def render_svg(stats: dict) -> str:
     heatmap_svg = []
     weeks = stats["weeks"]
     base_x = 534
-    base_y = 286
+    base_y = 264
     col_w = 16.5
     row_h = 16
 
@@ -282,7 +271,7 @@ def render_svg(stats: dict) -> str:
                 f'  <text x="{x:.1f}" y="{y}" class="{cls}" font-size="13" fill="{color}" text-anchor="middle">{char}</text>'
             )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="456" viewBox="0 0 900 456" role="img" aria-label="Painel em quadrinhos ASCII verde fósforo com linguagens e estatísticas de trabalho de {html.escape(USERNAME)}">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" role="img" aria-label="Linguagens e atividade em estilo terminal ASCII de {html.escape(USERNAME)}">
   <defs>
     <filter id="green-glow" x="-10%" y="-10%" width="120%" height="120%">
       <feGaussianBlur stdDeviation="1.4" result="blur" />
@@ -291,9 +280,6 @@ def render_svg(stats: dict) -> str:
         <feMergeNode in="SourceGraphic" />
       </feMerge>
     </filter>
-    <pattern id="halftone-green" width="10" height="10" patternUnits="userSpaceOnUse">
-      <circle cx="3" cy="3" r="1.2" fill="#064E3B" opacity="0.5" />
-    </pattern>
     <pattern id="scanlines-stats" width="4" height="4" patternUnits="userSpaceOnUse">
       <rect x="0" y="0" width="4" height="1" fill="#00FF66" opacity="0.035" />
     </pattern>
@@ -307,10 +293,9 @@ def render_svg(stats: dict) -> str:
     .mono {{
       font-family: 'Fira Code', 'JetBrains Mono', 'Cascadia Code', 'Courier New', monospace;
     }}
-    .comic-title {{
-      font-family: 'Impact', 'Arial Black', 'Trebuchet MS', sans-serif;
-      font-weight: 900;
-      letter-spacing: 1.5px;
+    .stat-num {{
+      font-family: 'Fira Code', 'JetBrains Mono', 'Trebuchet MS', monospace;
+      font-weight: 800;
     }}
     @keyframes fadeSlide {{
       from {{ opacity: 0; transform: translateX(-8px); }}
@@ -327,101 +312,61 @@ def render_svg(stats: dict) -> str:
     .hot-cell {{
       animation: hotPulse 2.1s ease-in-out infinite;
     }}
-    @keyframes badgeBounce {{
-      0%, 100% {{ transform: scale(1) rotate(-6deg); }}
-      50% {{ transform: scale(1.07) rotate(-2deg); }}
-    }}
-    .live-burst {{
-      transform-origin: 844px 414px;
-      animation: badgeBounce 2.2s ease-in-out infinite;
-    }}
   </style>
 
-  <!-- Outer Terminal Comic Frame -->
-  <rect x="0" y="0" width="900" height="456" rx="10" fill="#020504" />
-  <rect x="4" y="4" width="892" height="448" rx="8" fill="none" stroke="#00FF66" stroke-width="2.5" opacity="0.85" />
-
-  <!-- Top Comic Strip -->
-  <rect x="17" y="15" width="872" height="28" rx="2" fill="#000000" />
-  <rect x="14" y="12" width="872" height="28" rx="2" fill="#00FF66" stroke="#000000" stroke-width="2.5" />
-  <text x="26" y="30" class="mono" font-size="11.5" font-weight="700" fill="#020806">★ EDIÇÃO #02 • TELEMETRIA REAL (PÚBLICO + PRIVADO)</text>
-  <text x="874" y="30" class="mono" font-size="11" font-weight="700" fill="#020806" text-anchor="end">SYNC: {now_str}</text>
+  <!-- Outer Frame -->
+  <rect x="0" y="0" width="900" height="420" rx="10" fill="#020504" />
 
   <!-- ==================== LEFT PANEL: LANGUAGES ==================== -->
-  <rect x="18" y="56" width="440" height="386" rx="4" fill="#000000" />
-  <rect x="14" y="52" width="440" height="386" rx="4" fill="url(#term-panel)" stroke="#00FF66" stroke-width="2" />
-  <rect x="16" y="54" width="436" height="382" rx="3" fill="url(#halftone-green)" />
-  <rect x="16" y="54" width="436" height="382" rx="3" fill="url(#scanlines-stats)" />
+  <rect x="10" y="10" width="446" height="400" rx="6" fill="url(#term-panel)" stroke="#00FF66" stroke-width="2" />
+  <rect x="12" y="12" width="442" height="396" rx="5" fill="url(#scanlines-stats)" />
 
-  <!-- Panel Header -->
-  <rect x="27" y="65" width="414" height="28" fill="#000000" />
-  <rect x="24" y="62" width="414" height="28" fill="#052E16" stroke="#00FF66" stroke-width="2" />
-  <text x="36" y="81" class="comic-title" font-size="15" fill="#00FF66" filter="url(#green-glow)">&gt; ARSENAL DE LINGUAGENS</text>
-  <text x="428" y="80" class="mono" font-size="10.5" font-weight="700" fill="#86EFAC" text-anchor="end">{unique_langs} DETECTADAS</text>
+  <text x="28" y="42" class="mono" font-size="13.5" font-weight="700" fill="#00FF66" filter="url(#green-glow)">&gt; LINGUAGENS</text>
+  <text x="436" y="42" class="mono" font-size="11" font-weight="700" fill="#86EFAC" text-anchor="end">{unique_langs} total</text>
+  <line x1="26" y1="54" x2="438" y2="54" stroke="#166534" stroke-width="1.2" />
 
-  <!-- Language Rows -->
 {chr(10).join(lang_rows_svg)}
 
-  <!-- Footer legend inside left panel -->
-  <text x="28" y="424" class="mono" font-size="10" fill="#4ADE80" opacity="0.75">[█] proporção em código  •  [Np] nº de projetos com a linguagem</text>
+  <text x="28" y="394" class="mono" font-size="10" fill="#4ADE80" opacity="0.7">[█] proporção  •  [Np] repositórios</text>
 
-  <!-- ==================== RIGHT PANEL: STATS + ASCII HEATMAP ==================== -->
-  <rect x="472" y="56" width="414" height="386" rx="4" fill="#000000" />
-  <rect x="468" y="52" width="414" height="386" rx="4" fill="url(#term-panel)" stroke="#00FF66" stroke-width="2" />
-  <rect x="470" y="54" width="410" height="382" rx="3" fill="url(#halftone-green)" />
-  <rect x="470" y="54" width="410" height="382" rx="3" fill="url(#scanlines-stats)" />
+  <!-- ==================== RIGHT PANEL: STATS + ASCII RADAR ==================== -->
+  <rect x="468" y="10" width="422" height="400" rx="6" fill="url(#term-panel)" stroke="#00FF66" stroke-width="2" />
+  <rect x="470" y="12" width="418" height="396" rx="5" fill="url(#scanlines-stats)" />
 
-  <!-- Panel Header -->
-  <rect x="481" y="65" width="388" height="28" fill="#000000" />
-  <rect x="478" y="62" width="388" height="28" fill="#052E16" stroke="#00FF66" stroke-width="2" />
-  <text x="490" y="81" class="comic-title" font-size="15" fill="#00FF66" filter="url(#green-glow)">&gt; DIÁRIO DE BATALHA</text>
-  <text x="856" y="80" class="mono" font-size="10.5" font-weight="700" fill="#86EFAC" text-anchor="end">ÚLTIMO ANO</text>
+  <text x="486" y="42" class="mono" font-size="13.5" font-weight="700" fill="#00FF66" filter="url(#green-glow)">&gt; ATIVIDADE</text>
+  <text x="872" y="42" class="mono" font-size="10.5" fill="#86EFAC" text-anchor="end">{now_str}</text>
+  <line x1="484" y1="54" x2="874" y2="54" stroke="#166534" stroke-width="1.2" />
 
-  <!-- 2x2 Terminal Comic Stat Boxes -->
-  <!-- Box 1: Contributions -->
-  <rect x="483" y="107" width="186" height="58" rx="3" fill="#000000" />
-  <rect x="480" y="104" width="186" height="58" rx="3" fill="#031A0F" stroke="#16A34A" stroke-width="2" />
-  <text x="492" y="122" class="mono" font-size="10.5" font-weight="700" fill="#86EFAC">CONTRIBUIÇÕES</text>
-  <text x="492" y="150" class="comic-title" font-size="25" fill="#00FF66" filter="url(#green-glow)">{format_number(stats["total_contributions"])}</text>
+  <!-- 2x2 Metric Boxes -->
+  <rect x="484" y="72" width="188" height="62" rx="4" fill="#031A0F" stroke="#16A34A" stroke-width="1.6" />
+  <text x="498" y="92" class="mono" font-size="10.5" font-weight="700" fill="#86EFAC">CONTRIBUIÇÕES (1 ANO)</text>
+  <text x="498" y="122" class="stat-num" font-size="24" fill="#00FF66" filter="url(#green-glow)">{format_number(stats["total_contributions"])}</text>
 
-  <!-- Box 2: Total Repositories -->
-  <rect x="683" y="107" width="186" height="58" rx="3" fill="#000000" />
-  <rect x="680" y="104" width="186" height="58" rx="3" fill="#031A0F" stroke="#16A34A" stroke-width="2" />
-  <text x="692" y="122" class="mono" font-size="10.5" font-weight="700" fill="#86EFAC">PROJETOS ATIVOS</text>
-  <text x="692" y="150" class="comic-title" font-size="25" fill="#4ADE80">{format_number(stats["total_repos"])}</text>
+  <rect x="686" y="72" width="188" height="62" rx="4" fill="#031A0F" stroke="#16A34A" stroke-width="1.6" />
+  <text x="700" y="92" class="mono" font-size="10.5" font-weight="700" fill="#86EFAC">REPOSITÓRIOS</text>
+  <text x="700" y="122" class="stat-num" font-size="24" fill="#4ADE80">{format_number(stats["total_repos"])}</text>
 
-  <!-- Box 3: Streak -->
-  <rect x="483" y="177" width="186" height="58" rx="3" fill="#000000" />
-  <rect x="480" y="174" width="186" height="58" rx="3" fill="#031A0F" stroke="#16A34A" stroke-width="2" />
-  <text x="492" y="192" class="mono" font-size="10.5" font-weight="700" fill="#86EFAC">SEQUÊNCIA (RECORDE)</text>
-  <text x="492" y="220" class="comic-title" font-size="22" fill="#00FF66">{stats["current_streak"]}d <tspan font-size="14" fill="#86EFAC">({stats["best_streak"]}d max)</tspan></text>
+  <rect x="484" y="148" width="188" height="62" rx="4" fill="#031A0F" stroke="#16A34A" stroke-width="1.6" />
+  <text x="498" y="168" class="mono" font-size="10.5" font-weight="700" fill="#86EFAC">SEQUÊNCIA</text>
+  <text x="498" y="198" class="stat-num" font-size="21" fill="#00FF66">{stats["current_streak"]}d <tspan font-size="13" fill="#86EFAC">(máx {stats["best_streak"]}d)</tspan></text>
 
-  <!-- Box 4: Unique Languages -->
-  <rect x="683" y="177" width="186" height="58" rx="3" fill="#000000" />
-  <rect x="680" y="174" width="186" height="58" rx="3" fill="#031A0F" stroke="#16A34A" stroke-width="2" />
-  <text x="692" y="192" class="mono" font-size="10.5" font-weight="700" fill="#86EFAC">LINGUAGENS</text>
-  <text x="692" y="220" class="comic-title" font-size="25" fill="#4ADE80">{unique_langs}</text>
+  <rect x="686" y="148" width="188" height="62" rx="4" fill="#031A0F" stroke="#16A34A" stroke-width="1.6" />
+  <text x="700" y="168" class="mono" font-size="10.5" font-weight="700" fill="#86EFAC">LINGUAGENS</text>
+  <text x="700" y="198" class="stat-num" font-size="24" fill="#4ADE80">{unique_langs}</text>
 
-  <!-- ASCII Heatmap Container -->
-  <rect x="483" y="249" width="386" height="148" rx="3" fill="#000000" />
-  <rect x="480" y="246" width="386" height="148" rx="3" fill="#020A06" stroke="#00FF66" stroke-width="1.8" />
-  <text x="492" y="264" class="mono" font-size="10.5" font-weight="700" fill="#00FF66">RADAR ASCII DE ATIVIDADE (20 SEMANAS)</text>
-  <text x="492" y="286" class="mono" font-size="9.5" fill="#4ADE80" opacity="0.7">Dom</text>
-  <text x="492" y="318" class="mono" font-size="9.5" fill="#4ADE80" opacity="0.7">Ter</text>
-  <text x="492" y="350" class="mono" font-size="9.5" fill="#4ADE80" opacity="0.7">Qui</text>
-  <text x="492" y="382" class="mono" font-size="9.5" fill="#4ADE80" opacity="0.7">Sáb</text>
+  <!-- ASCII Activity Heatmap -->
+  <rect x="484" y="226" width="390" height="150" rx="4" fill="#020A06" stroke="#16A34A" stroke-width="1.5" />
+  <text x="496" y="244" class="mono" font-size="10.5" font-weight="700" fill="#00FF66">ÚLTIMAS 20 SEMANAS</text>
+  <text x="496" y="264" class="mono" font-size="9.5" fill="#4ADE80" opacity="0.7">Dom</text>
+  <text x="496" y="296" class="mono" font-size="9.5" fill="#4ADE80" opacity="0.7">Ter</text>
+  <text x="496" y="328" class="mono" font-size="9.5" fill="#4ADE80" opacity="0.7">Qui</text>
+  <text x="496" y="360" class="mono" font-size="9.5" fill="#4ADE80" opacity="0.7">Sáb</text>
 
   <g filter="url(#green-glow)">
 {chr(10).join(heatmap_svg)}
   </g>
 
-  <!-- Bottom note + Mini Comic Starburst -->
-  <text x="482" y="421" class="mono" font-size="10" fill="#4ADE80" opacity="0.85">Densidade: <tspan fill="#14532D">·</tspan> <tspan fill="#15803D">░</tspan> <tspan fill="#22C55E">▒</tspan> <tspan fill="#4ADE80">▓</tspan> <tspan fill="#00FF66">█</tspan>  •  Sigilo privado garantido</text>
-
-  <g class="live-burst">
-    <polygon points="844,390 852,404 868,400 860,414 872,426 856,426 844,438 836,426 820,426 828,414 820,400 836,404" fill="#00FF66" stroke="#000000" stroke-width="2" />
-    <text x="844" y="418" class="comic-title" font-size="10.5" fill="#020806" text-anchor="middle">LIVE!</text>
-  </g>
+  <text x="486" y="394" class="mono" font-size="10" fill="#4ADE80" opacity="0.75">Intensidade: <tspan fill="#14532D">·</tspan> <tspan fill="#15803D">░</tspan> <tspan fill="#22C55E">▒</tspan> <tspan fill="#4ADE80">▓</tspan> <tspan fill="#00FF66">█</tspan></text>
 </svg>
 """
 
@@ -435,7 +380,7 @@ def main() -> int:
     os.makedirs(os.path.dirname(OUTPUT_PATH) or ".", exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(svg)
-    print(f"[comic-stats] SVG gerado com sucesso em {OUTPUT_PATH}")
+    print(f"[stats] SVG gerado com sucesso em {OUTPUT_PATH}")
     return 0
 
 
