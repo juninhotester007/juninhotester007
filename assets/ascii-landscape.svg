@@ -1,0 +1,415 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-label="Paisagem animada em arte ASCII verde fósforo sobre preto de terminal com colinas em travelling lateral lento">
+  <defs>
+    <!-- Brilho fósforo verde de monitor CRT -->
+    <filter id="phosphor-glow" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="1.6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="soft-glow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="2.6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Scanlines sutis de terminal CRT -->
+    <pattern id="crt-scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="4" height="1" fill="#00FF66" opacity="0.045" />
+    </pattern>
+
+    <!-- Fundo preto de terminal com vinheta verde-escura -->
+    <radialGradient id="terminal-bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#061910" />
+      <stop offset="60%" stop-color="#030D08" />
+      <stop offset="100%" stop-color="#020504" />
+    </radialGradient>
+
+    <clipPath id="stage-clip">
+      <rect x="14" y="48" width="872" height="298" rx="3" />
+    </clipPath>
+  </defs>
+
+  <style>
+    .mono {
+      font-family: 'Fira Code', 'JetBrains Mono', 'Cascadia Code', 'Courier New', monospace;
+    }
+    .comic-title {
+      font-family: 'Impact', 'Arial Black', 'Trebuchet MS', sans-serif;
+      font-weight: 900;
+      letter-spacing: 1.8px;
+    }
+    .terrain-text {
+      font-size: 13px;
+      letter-spacing: 0px;
+    }
+
+    /* Aparição cintilante inicial (materialize) */
+    @keyframes materialize {
+      0% { opacity: 0; }
+      20% { opacity: 0.7; }
+      35% { opacity: 0.35; }
+      60% { opacity: 0.92; }
+      75% { opacity: 0.65; }
+      100% { opacity: 1; }
+    }
+
+    /* Travelling lateral lento contínuo (3 velocidades de parallax) */
+    @keyframes pan-far {
+      from { transform: translateX(0px); }
+      to { transform: translateX(-900.00px); }
+    }
+    @keyframes pan-mid {
+      from { transform: translateX(0px); }
+      to { transform: translateX(-900.00px); }
+    }
+    @keyframes pan-near {
+      from { transform: translateX(0px); }
+      to { transform: translateX(-900.00px); }
+    }
+
+    .layer-far {
+      animation: materialize 1.6s ease-out both, pan-far 54s linear infinite;
+    }
+    .layer-mid {
+      animation: materialize 2.1s ease-out both, pan-mid 32s linear infinite;
+    }
+    .layer-near {
+      animation: materialize 2.6s ease-out both, pan-near 18s linear infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.12; }
+      45% { opacity: 0.95; }
+      65% { opacity: 0.4; }
+    }
+    .star {
+      animation: twinkle 3.2s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+      0%, 100% { opacity: 0; }
+      50% { opacity: 0.9; }
+    }
+    .glint {
+      animation: shimmer 2.6s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .cursor {
+      animation: blink 0.95s steps(1, end) infinite;
+    }
+
+    @keyframes moon-pulse {
+      0%, 100% { opacity: 0.82; }
+      50% { opacity: 1; }
+    }
+    .ascii-moon {
+      animation: moon-pulse 4.5s ease-in-out infinite;
+    }
+  </style>
+
+  <!-- Moldura externa estilo HQ Noir + Terminal -->
+  <rect x="0" y="0" width="900" height="360" rx="10" fill="#020504" />
+  <rect x="4" y="4" width="892" height="352" rx="8" fill="none" stroke="#00FF66" stroke-width="2.5" opacity="0.85" />
+
+  <!-- Faixa superior estilo capa de quadrinhos -->
+  <rect x="17" y="14" width="872" height="26" rx="2" fill="#000000" />
+  <rect x="14" y="11" width="872" height="26" rx="2" fill="#00FF66" stroke="#000000" stroke-width="2.5" />
+  <text x="26" y="28" class="mono" font-size="11.5" font-weight="700" fill="#020806">★ EDIÇÃO #01 • ASCII HORIZON</text>
+  <text x="450" y="29" class="comic-title" font-size="14" fill="#020806" text-anchor="middle">JUNINHOTESTER007</text>
+  <text x="874" y="28" class="mono" font-size="11" font-weight="700" fill="#020806" text-anchor="end">TERMINAL • PÚBLICO + PRIVADO ★</text>
+
+  <!-- Palco principal da paisagem ASCII -->
+  <rect x="14" y="48" width="872" height="298" rx="3" fill="url(#terminal-bg)" stroke="#00FF66" stroke-width="2" />
+
+  <g clip-path="url(#stage-clip)">
+    <!-- Estrelas ASCII cintilantes -->
+    <g filter="url(#phosphor-glow)">
+  <text x="569.3" y="64.7" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:3.08s;animation-delay:0.89s;">.</text>
+  <text x="652.4" y="133.7" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:5.05s;animation-delay:0.35s;">·</text>
+  <text x="383.2" y="65.2" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:2.90s;animation-delay:2.02s;">:</text>
+  <text x="44.7" y="83.1" class="mono star" font-size="11" fill="#00FF66" style="animation-duration:4.28s;animation-delay:2.18s;">+</text>
+  <text x="210.7" y="124.5" class="mono star" font-size="12" fill="#00FF66" style="animation-duration:4.79s;animation-delay:0.03s;">*</text>
+  <text x="711.8" y="136.0" class="mono star" font-size="12" fill="#00FF66" style="animation-duration:3.29s;animation-delay:0.62s;">✦</text>
+  <text x="841.4" y="97.7" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:2.50s;animation-delay:0.39s;">`</text>
+  <text x="747.5" y="126.0" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:4.78s;animation-delay:2.92s;">&#x27;</text>
+  <text x="481.0" y="165.2" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:3.41s;animation-delay:2.21s;">.</text>
+  <text x="732.0" y="127.6" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:4.96s;animation-delay:2.31s;">·</text>
+  <text x="625.1" y="66.9" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:2.93s;animation-delay:1.16s;">:</text>
+  <text x="90.3" y="86.7" class="mono star" font-size="11" fill="#00FF66" style="animation-duration:2.52s;animation-delay:1.11s;">+</text>
+  <text x="566.1" y="100.7" class="mono star" font-size="12" fill="#00FF66" style="animation-duration:3.38s;animation-delay:0.84s;">*</text>
+  <text x="250.5" y="161.3" class="mono star" font-size="12" fill="#00FF66" style="animation-duration:4.27s;animation-delay:2.44s;">✦</text>
+  <text x="168.5" y="139.3" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:2.72s;animation-delay:1.52s;">`</text>
+  <text x="869.0" y="129.8" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:3.98s;animation-delay:2.74s;">&#x27;</text>
+  <text x="743.5" y="144.3" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:2.93s;animation-delay:0.13s;">.</text>
+  <text x="292.0" y="90.4" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:2.88s;animation-delay:3.77s;">·</text>
+  <text x="772.2" y="95.4" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:4.30s;animation-delay:1.58s;">:</text>
+  <text x="804.9" y="110.6" class="mono star" font-size="11" fill="#00FF66" style="animation-duration:3.05s;animation-delay:0.99s;">+</text>
+  <text x="502.5" y="89.9" class="mono star" font-size="12" fill="#00FF66" style="animation-duration:4.07s;animation-delay:3.59s;">*</text>
+  <text x="363.9" y="85.2" class="mono star" font-size="12" fill="#00FF66" style="animation-duration:5.39s;animation-delay:2.04s;">✦</text>
+  <text x="99.8" y="67.0" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:2.55s;animation-delay:2.51s;">`</text>
+  <text x="700.0" y="106.7" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:2.40s;animation-delay:1.53s;">&#x27;</text>
+  <text x="874.7" y="118.1" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:5.31s;animation-delay:3.44s;">.</text>
+  <text x="31.8" y="138.4" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:4.38s;animation-delay:2.15s;">·</text>
+  <text x="250.4" y="129.9" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:2.56s;animation-delay:1.74s;">:</text>
+  <text x="410.4" y="163.1" class="mono star" font-size="11" fill="#00FF66" style="animation-duration:5.00s;animation-delay:1.05s;">+</text>
+  <text x="450.5" y="80.9" class="mono star" font-size="12" fill="#00FF66" style="animation-duration:5.12s;animation-delay:3.48s;">*</text>
+  <text x="277.5" y="129.7" class="mono star" font-size="12" fill="#00FF66" style="animation-duration:4.15s;animation-delay:0.61s;">✦</text>
+  <text x="674.7" y="119.2" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:4.69s;animation-delay:2.12s;">`</text>
+  <text x="22.5" y="96.4" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:2.26s;animation-delay:3.72s;">&#x27;</text>
+  <text x="774.2" y="150.2" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:3.18s;animation-delay:0.23s;">.</text>
+  <text x="773.6" y="162.4" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:2.47s;animation-delay:1.94s;">·</text>
+  <text x="81.2" y="142.6" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:4.65s;animation-delay:0.51s;">:</text>
+  <text x="428.8" y="120.3" class="mono star" font-size="11" fill="#00FF66" style="animation-duration:3.05s;animation-delay:3.49s;">+</text>
+  <text x="384.2" y="84.5" class="mono star" font-size="12" fill="#00FF66" style="animation-duration:3.93s;animation-delay:2.92s;">*</text>
+  <text x="194.2" y="95.0" class="mono star" font-size="12" fill="#00FF66" style="animation-duration:5.38s;animation-delay:2.60s;">✦</text>
+  <text x="397.0" y="116.9" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:2.59s;animation-delay:0.90s;">`</text>
+  <text x="311.4" y="124.4" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:2.94s;animation-delay:0.88s;">&#x27;</text>
+  <text x="82.8" y="128.9" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:2.93s;animation-delay:3.62s;">.</text>
+  <text x="757.8" y="69.5" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:2.96s;animation-delay:2.68s;">·</text>
+  <text x="205.4" y="76.0" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:5.19s;animation-delay:2.28s;">:</text>
+  <text x="426.6" y="145.2" class="mono star" font-size="11" fill="#00FF66" style="animation-duration:4.78s;animation-delay:0.76s;">+</text>
+  <text x="105.0" y="107.7" class="mono star" font-size="12" fill="#00FF66" style="animation-duration:3.56s;animation-delay:1.87s;">*</text>
+  <text x="646.1" y="133.4" class="mono star" font-size="12" fill="#00FF66" style="animation-duration:5.35s;animation-delay:0.39s;">✦</text>
+  <text x="366.6" y="98.0" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:4.96s;animation-delay:0.99s;">`</text>
+  <text x="184.8" y="109.6" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:3.55s;animation-delay:1.11s;">&#x27;</text>
+  <text x="235.8" y="159.9" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:3.62s;animation-delay:3.45s;">.</text>
+  <text x="493.1" y="67.4" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:5.40s;animation-delay:3.34s;">·</text>
+  <text x="851.5" y="160.2" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:4.92s;animation-delay:0.67s;">:</text>
+  <text x="437.7" y="84.7" class="mono star" font-size="11" fill="#00FF66" style="animation-duration:3.48s;animation-delay:0.23s;">+</text>
+  <text x="346.4" y="166.4" class="mono star" font-size="12" fill="#00FF66" style="animation-duration:3.05s;animation-delay:3.14s;">*</text>
+  <text x="411.5" y="106.8" class="mono star" font-size="12" fill="#00FF66" style="animation-duration:5.26s;animation-delay:3.98s;">✦</text>
+  <text x="497.7" y="138.2" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:2.70s;animation-delay:1.19s;">`</text>
+  <text x="851.2" y="123.4" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:3.94s;animation-delay:2.99s;">&#x27;</text>
+  <text x="70.9" y="123.9" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:3.81s;animation-delay:3.41s;">.</text>
+  <text x="156.8" y="163.8" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:2.46s;animation-delay:0.74s;">·</text>
+  <text x="531.4" y="133.6" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:2.95s;animation-delay:0.48s;">:</text>
+  <text x="784.1" y="88.1" class="mono star" font-size="11" fill="#00FF66" style="animation-duration:4.10s;animation-delay:2.48s;">+</text>
+  <text x="380.9" y="123.9" class="mono star" font-size="12" fill="#00FF66" style="animation-duration:3.87s;animation-delay:3.74s;">*</text>
+  <text x="196.8" y="137.9" class="mono star" font-size="12" fill="#00FF66" style="animation-duration:2.96s;animation-delay:1.58s;">✦</text>
+  <text x="597.0" y="93.8" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:3.21s;animation-delay:3.01s;">`</text>
+  <text x="84.1" y="110.6" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:5.40s;animation-delay:3.98s;">&#x27;</text>
+  <text x="84.7" y="84.6" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:3.05s;animation-delay:3.73s;">.</text>
+  <text x="776.0" y="155.2" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:3.38s;animation-delay:0.63s;">·</text>
+  <text x="735.7" y="136.6" class="mono star" font-size="11" fill="#16A34A" style="animation-duration:4.16s;animation-delay:3.95s;">:</text>
+  <text x="581.8" y="62.8" class="mono star" font-size="11" fill="#00FF66" style="animation-duration:4.81s;animation-delay:1.20s;">+</text>
+    </g>
+
+    <!-- Lua ASCII brilhando no canto superior direito -->
+    <g class="ascii-moon mono" font-size="11.5" fill="#4ADE80" filter="url(#soft-glow)" xml:space="preserve">
+      <text x="748" y="80">   .---.   </text>
+      <text x="748" y="93">  / · ░ \  </text>
+      <text x="748" y="106"> | ░ ▒ ░ | </text>
+      <text x="748" y="119">  \ ░ · /  </text>
+      <text x="748" y="132">   '---'   </text>
+    </g>
+
+    <!-- Camada 1: Montanhas distantes (travelling lento 54s) -->
+    <g class="layer-far" opacity="0.72">
+      <g class="mono terrain-text">
+  <g><text x="0" y="225.0" fill="#0A2E1A" xml:space="preserve">                                                                             ;::::;;;;;::                       </text>
+<text x="0" y="238.0" fill="#0A2E1A" xml:space="preserve">                                                                         ;;;::::;;;;;::::;;;;                   </text>
+<text x="0" y="251.0" fill="#0A2E1A" xml:space="preserve">                                                                      ;;;;:::::;;;;::::;;;;:::::                </text>
+<text x="0" y="264.0" fill="#0A2E1A" xml:space="preserve">                                                                 :::;;;;;::::;;;;::::;;;;;::::;;;;              </text>
+<text x="0" y="277.0" fill="#0A2E1A" xml:space="preserve">                                           ;;:::::;;;;::::;;;;:::::;;;;::::;;;;::::;;;;;::::;;;;::::;           </text>
+<text x="0" y="290.0" fill="#0A2E1A" xml:space="preserve">          ::::;;;;::::;;;;;::::;;;;::::;;;;;::::;;;;::::;;;;:::::;;;;::::;;;;:::::;;;;::::;;;;:::::;;;;::       </text>
+<text x="0" y="303.0" fill="#0A2E1A" xml:space="preserve">::::;;;;::::;;;;:::::;;;;::::;;;;:::::;;;;::::;;;;::::;;;;;::::;;;;::::;;;;;::::;;;;::::;;;;:::::;;;;::::;;;;:::</text>
+<text x="0" y="316.0" fill="#0A2E1A" xml:space="preserve">::;;;;::::;;;;;::::;;;;::::;;;;:::::;;;;::::;;;;:::::;;;;::::;;;;:::::;;;;::::;;;;::::;;;;;::::;;;;::::;;;;;::::</text>
+<text x="0" y="147.0" fill="#14532D" xml:space="preserve">                                                                             :--````~~··..                      </text>
+<text x="0" y="160.0" fill="#14532D" xml:space="preserve">                                                                         .:-``~~····.:::-----                   </text>
+<text x="0" y="173.0" fill="#14532D" xml:space="preserve">                                                                     ~·.:-`~··..~-::...~~~~~~~~`                </text>
+<text x="0" y="186.0" fill="#14532D" xml:space="preserve">                                                                -`~·.:-`~~·;~~-:.::;;~~~----...··~~             </text>
+<text x="0" y="199.0" fill="#14532D" xml:space="preserve">                                         ~··..:::---```~~··.::-`~·.:-`~.:;~-:.:;~~-:::....::::-:::..·           </text>
+<text x="0" y="212.0" fill="#14532D" xml:space="preserve">         ·..:::---```~~~···...::--``~··..:::--```~~~··...:--`~~·.:-:.:;~-:.:;~-::.::;;~~~~~~~~~~~`--::..·       </text>
+<text x="0" y="225.0" fill="#14532D" xml:space="preserve">--``~··.::--```~~~··...::::--```~··..::--``~~~··...:::--``~~;~-::.:;~-:.:;~-:            ........:::``--::::...:</text>
+<text x="0" y="238.0" fill="#14532D" xml:space="preserve">~~·..:--``~~··..-::..:-```~~~··..:;;~--:..::;~~--::.::;;~~-::.::;~-:.:;;~                    ~~;;;;;;;;~~```````</text>
+<text x="0" y="251.0" fill="#14532D" xml:space="preserve">..:-::.:;;~--:..::;;~~--::..::;~~--:..:;;~--::.::;;~~--::.::;~~-:..:;~                          ::::::::::::····</text>
+<text x="0" y="264.0" fill="#14532D" xml:space="preserve">:..::;~--:..:;;~--::..::;;~~--::..:;;~--:..::;~~--::..:;;~~-::.::                                 :::::::;;;;~~-</text>
+<text x="0" y="277.0" fill="#14532D" xml:space="preserve">;;~--:..:;;~--:..::;;~~--::..::;~~--:..:;;~                                                          -----:::...</text>
+<text x="0" y="290.0" fill="#14532D" xml:space="preserve">-:..:;;~--                                                                                               ::;;;~~</text>
+<text x="0" y="121.0" fill="#22C55E" xml:space="preserve">                                                                                 -^..·                          </text>
+<text x="0" y="134.0" fill="#22C55E" xml:space="preserve">                                                                           //////~.··-\\\\\                     </text>
+<text x="0" y="147.0" fill="#22C55E" xml:space="preserve">                                                                        /////             \\\\                  </text>
+<text x="0" y="160.0" fill="#22C55E" xml:space="preserve">                                                                    /////                    \\\\               </text>
+<text x="0" y="173.0" fill="#22C55E" xml:space="preserve">                                                              ///////                           \\\             </text>
+<text x="0" y="186.0" fill="#22C55E" xml:space="preserve">                                    ..::-~.··-~~.··:~^..·-~^.///                                   \\\          </text>
+<text x="0" y="199.0" fill="#22C55E" xml:space="preserve">      /////^··-~~..·--^..::-^^··:~^..:--~                                                            \\\\\\     </text>
+<text x="0" y="212.0" fill="#22C55E" xml:space="preserve">·:-^/////                                                                                                \\\\--^</text></g>
+  <g transform="translate(900.00, 0)"><text x="0" y="225.0" fill="#0A2E1A" xml:space="preserve">                                                                             ;::::;;;;;::                       </text>
+<text x="0" y="238.0" fill="#0A2E1A" xml:space="preserve">                                                                         ;;;::::;;;;;::::;;;;                   </text>
+<text x="0" y="251.0" fill="#0A2E1A" xml:space="preserve">                                                                      ;;;;:::::;;;;::::;;;;:::::                </text>
+<text x="0" y="264.0" fill="#0A2E1A" xml:space="preserve">                                                                 :::;;;;;::::;;;;::::;;;;;::::;;;;              </text>
+<text x="0" y="277.0" fill="#0A2E1A" xml:space="preserve">                                           ;;:::::;;;;::::;;;;:::::;;;;::::;;;;::::;;;;;::::;;;;::::;           </text>
+<text x="0" y="290.0" fill="#0A2E1A" xml:space="preserve">          ::::;;;;::::;;;;;::::;;;;::::;;;;;::::;;;;::::;;;;:::::;;;;::::;;;;:::::;;;;::::;;;;:::::;;;;::       </text>
+<text x="0" y="303.0" fill="#0A2E1A" xml:space="preserve">::::;;;;::::;;;;:::::;;;;::::;;;;:::::;;;;::::;;;;::::;;;;;::::;;;;::::;;;;;::::;;;;::::;;;;:::::;;;;::::;;;;:::</text>
+<text x="0" y="316.0" fill="#0A2E1A" xml:space="preserve">::;;;;::::;;;;;::::;;;;::::;;;;:::::;;;;::::;;;;:::::;;;;::::;;;;:::::;;;;::::;;;;::::;;;;;::::;;;;::::;;;;;::::</text>
+<text x="0" y="147.0" fill="#14532D" xml:space="preserve">                                                                             :--````~~··..                      </text>
+<text x="0" y="160.0" fill="#14532D" xml:space="preserve">                                                                         .:-``~~····.:::-----                   </text>
+<text x="0" y="173.0" fill="#14532D" xml:space="preserve">                                                                     ~·.:-`~··..~-::...~~~~~~~~`                </text>
+<text x="0" y="186.0" fill="#14532D" xml:space="preserve">                                                                -`~·.:-`~~·;~~-:.::;;~~~----...··~~             </text>
+<text x="0" y="199.0" fill="#14532D" xml:space="preserve">                                         ~··..:::---```~~··.::-`~·.:-`~.:;~-:.:;~~-:::....::::-:::..·           </text>
+<text x="0" y="212.0" fill="#14532D" xml:space="preserve">         ·..:::---```~~~···...::--``~··..:::--```~~~··...:--`~~·.:-:.:;~-:.:;~-::.::;;~~~~~~~~~~~`--::..·       </text>
+<text x="0" y="225.0" fill="#14532D" xml:space="preserve">--``~··.::--```~~~··...::::--```~··..::--``~~~··...:::--``~~;~-::.:;~-:.:;~-:            ........:::``--::::...:</text>
+<text x="0" y="238.0" fill="#14532D" xml:space="preserve">~~·..:--``~~··..-::..:-```~~~··..:;;~--:..::;~~--::.::;;~~-::.::;~-:.:;;~                    ~~;;;;;;;;~~```````</text>
+<text x="0" y="251.0" fill="#14532D" xml:space="preserve">..:-::.:;;~--:..::;;~~--::..::;~~--:..:;;~--::.::;;~~--::.::;~~-:..:;~                          ::::::::::::····</text>
+<text x="0" y="264.0" fill="#14532D" xml:space="preserve">:..::;~--:..:;;~--::..::;;~~--::..:;;~--:..::;~~--::..:;;~~-::.::                                 :::::::;;;;~~-</text>
+<text x="0" y="277.0" fill="#14532D" xml:space="preserve">;;~--:..:;;~--:..::;;~~--::..::;~~--:..:;;~                                                          -----:::...</text>
+<text x="0" y="290.0" fill="#14532D" xml:space="preserve">-:..:;;~--                                                                                               ::;;;~~</text>
+<text x="0" y="121.0" fill="#22C55E" xml:space="preserve">                                                                                 -^..·                          </text>
+<text x="0" y="134.0" fill="#22C55E" xml:space="preserve">                                                                           //////~.··-\\\\\                     </text>
+<text x="0" y="147.0" fill="#22C55E" xml:space="preserve">                                                                        /////             \\\\                  </text>
+<text x="0" y="160.0" fill="#22C55E" xml:space="preserve">                                                                    /////                    \\\\               </text>
+<text x="0" y="173.0" fill="#22C55E" xml:space="preserve">                                                              ///////                           \\\             </text>
+<text x="0" y="186.0" fill="#22C55E" xml:space="preserve">                                    ..::-~.··-~~.··:~^..·-~^.///                                   \\\          </text>
+<text x="0" y="199.0" fill="#22C55E" xml:space="preserve">      /////^··-~~..·--^..::-^^··:~^..:--~                                                            \\\\\\     </text>
+<text x="0" y="212.0" fill="#22C55E" xml:space="preserve">·:-^/////                                                                                                \\\\--^</text></g>
+</g>
+    </g>
+
+    <!-- Camada 2: Colinas intermediárias (travelling médio 32s) -->
+    <g class="layer-mid" opacity="0.9">
+      <g class="mono terrain-text">
+  <g><text x="0" y="277.0" fill="#0D3B22" xml:space="preserve">                                     ▒░░%##+=▒▒░%                                                               </text>
+<text x="0" y="290.0" fill="#0D3B22" xml:space="preserve">                                 +=▒▒░%##+==▒░%%#++=                                                            </text>
+<text x="0" y="303.0" fill="#0D3B22" xml:space="preserve">                             #++=▒▒░%%#+==▒░░%#++=▒▒░%#                                                         </text>
+<text x="0" y="316.0" fill="#0D3B22" xml:space="preserve">                       ▒░░%##+=▒▒░%%#++=▒░░%##+=▒▒░%%#+==▒░                                   %#++=▒░           </text>
+<text x="0" y="186.0" fill="#16A34A" xml:space="preserve">                                          ░:                                                                    </text>
+<text x="0" y="199.0" fill="#16A34A" xml:space="preserve">                                    ░::===++**~~~~                                                              </text>
+<text x="0" y="212.0" fill="#16A34A" xml:space="preserve">                                ~░::=+***~~~░░:::::::                                                           </text>
+<text x="0" y="225.0" fill="#16A34A" xml:space="preserve">                            +*~░:=+**~░░░=++***+++++++==                                                        </text>
+<text x="0" y="238.0" fill="#16A34A" xml:space="preserve">                      ░:==+*~░:=+*%▒░==+*%%▒▒░░░░░░~~~**+++=                                 =++++**~~          </text>
+<text x="0" y="251.0" fill="#16A34A" xml:space="preserve">                *~░░:==+*~~░:=+*%▒░=+*%▒░░=+++********░░░~~********~~░░░:::===++++***~░░:==+**~~~~░:::=====     </text>
+<text x="0" y="264.0" fill="#16A34A" xml:space="preserve">            +*~░░:==+**~░:+**%▒░=+*%▒░=++*%%▒▒▒░░░░░░░░░░░:░░░░░░░░::===++***~~~~~░░░:==+*~~░░:::==++********+  </text>
+<text x="0" y="277.0" fill="#16A34A" xml:space="preserve">~~~~~~░:=+**~░:==+*▒░░=+*%%▒░=+*%▒░=+            ***+++++*****%%▒▒░░==++**░░░::::===++*~~░==+**%▒▒░░===+░░░░░░~~</text>
+<text x="0" y="290.0" fill="#16A34A" xml:space="preserve">::::::=+*~░::=*%▒░==+*%▒▒░=+*%▒░=                   ▒▒▒▒▒▒▒░░░░==++**%%▒░░===++**%%▒▒░░=++*%▒▒░==+***%%%%%▒▒==::</text>
+<text x="0" y="303.0" fill="#16A34A" xml:space="preserve">++++++*~░++*%▒░=++*%▒░==+*%▒▒                          ++++++**%%%▒░░==++**%%▒▒▒░░==++*%%▒░==+*%%▒▒░░░=======+++</text>
+<text x="0" y="316.0" fill="#16A34A" xml:space="preserve">▒░░░==+**%▒░=+**%▒░=++*                                    ▒▒▒░░==++**%%▒▒░░==++**%%▒▒░░=+**%▒       **%%%%%%%%%</text>
+<text x="0" y="173.0" fill="#4ADE80" xml:space="preserve">                                       //=*::\\                                                                 </text>
+<text x="0" y="186.0" fill="#4ADE80" xml:space="preserve">                                   //////=  ^\\\\\\                                                             </text>
+<text x="0" y="199.0" fill="#4ADE80" xml:space="preserve">                               /////              \\\\                                                          </text>
+<text x="0" y="212.0" fill="#4ADE80" xml:space="preserve">                          //////                     \\\\                                                       </text>
+<text x="0" y="225.0" fill="#4ADE80" xml:space="preserve">                    ////////                            \\\\\\=                            ////^+==:\\\\        </text>
+<text x="0" y="238.0" fill="#4ADE80" xml:space="preserve">               ///////                                      \\*:^^=*::^++=:~^+==*:~+==*://///         \\\\\\    </text>
+<text x="0" y="251.0" fill="#4ADE80" xml:space="preserve">          //////                                                                                           \\\\\</text>
+<text x="0" y="264.0" fill="#4ADE80" xml:space="preserve">\\\^+**/////                                                                                                  \\</text></g>
+  <g transform="translate(900.00, 0)"><text x="0" y="277.0" fill="#0D3B22" xml:space="preserve">                                     ▒░░%##+=▒▒░%                                                               </text>
+<text x="0" y="290.0" fill="#0D3B22" xml:space="preserve">                                 +=▒▒░%##+==▒░%%#++=                                                            </text>
+<text x="0" y="303.0" fill="#0D3B22" xml:space="preserve">                             #++=▒▒░%%#+==▒░░%#++=▒▒░%#                                                         </text>
+<text x="0" y="316.0" fill="#0D3B22" xml:space="preserve">                       ▒░░%##+=▒▒░%%#++=▒░░%##+=▒▒░%%#+==▒░                                   %#++=▒░           </text>
+<text x="0" y="186.0" fill="#16A34A" xml:space="preserve">                                          ░:                                                                    </text>
+<text x="0" y="199.0" fill="#16A34A" xml:space="preserve">                                    ░::===++**~~~~                                                              </text>
+<text x="0" y="212.0" fill="#16A34A" xml:space="preserve">                                ~░::=+***~~~░░:::::::                                                           </text>
+<text x="0" y="225.0" fill="#16A34A" xml:space="preserve">                            +*~░:=+**~░░░=++***+++++++==                                                        </text>
+<text x="0" y="238.0" fill="#16A34A" xml:space="preserve">                      ░:==+*~░:=+*%▒░==+*%%▒▒░░░░░░~~~**+++=                                 =++++**~~          </text>
+<text x="0" y="251.0" fill="#16A34A" xml:space="preserve">                *~░░:==+*~~░:=+*%▒░=+*%▒░░=+++********░░░~~********~~░░░:::===++++***~░░:==+**~~~~░:::=====     </text>
+<text x="0" y="264.0" fill="#16A34A" xml:space="preserve">            +*~░░:==+**~░:+**%▒░=+*%▒░=++*%%▒▒▒░░░░░░░░░░░:░░░░░░░░::===++***~~~~~░░░:==+*~~░░:::==++********+  </text>
+<text x="0" y="277.0" fill="#16A34A" xml:space="preserve">~~~~~~░:=+**~░:==+*▒░░=+*%%▒░=+*%▒░=+            ***+++++*****%%▒▒░░==++**░░░::::===++*~~░==+**%▒▒░░===+░░░░░░~~</text>
+<text x="0" y="290.0" fill="#16A34A" xml:space="preserve">::::::=+*~░::=*%▒░==+*%▒▒░=+*%▒░=                   ▒▒▒▒▒▒▒░░░░==++**%%▒░░===++**%%▒▒░░=++*%▒▒░==+***%%%%%▒▒==::</text>
+<text x="0" y="303.0" fill="#16A34A" xml:space="preserve">++++++*~░++*%▒░=++*%▒░==+*%▒▒                          ++++++**%%%▒░░==++**%%▒▒▒░░==++*%%▒░==+*%%▒▒░░░=======+++</text>
+<text x="0" y="316.0" fill="#16A34A" xml:space="preserve">▒░░░==+**%▒░=+**%▒░=++*                                    ▒▒▒░░==++**%%▒▒░░==++**%%▒▒░░=+**%▒       **%%%%%%%%%</text>
+<text x="0" y="173.0" fill="#4ADE80" xml:space="preserve">                                       //=*::\\                                                                 </text>
+<text x="0" y="186.0" fill="#4ADE80" xml:space="preserve">                                   //////=  ^\\\\\\                                                             </text>
+<text x="0" y="199.0" fill="#4ADE80" xml:space="preserve">                               /////              \\\\                                                          </text>
+<text x="0" y="212.0" fill="#4ADE80" xml:space="preserve">                          //////                     \\\\                                                       </text>
+<text x="0" y="225.0" fill="#4ADE80" xml:space="preserve">                    ////////                            \\\\\\=                            ////^+==:\\\\        </text>
+<text x="0" y="238.0" fill="#4ADE80" xml:space="preserve">               ///////                                      \\*:^^=*::^++=:~^+==*:~+==*://///         \\\\\\    </text>
+<text x="0" y="251.0" fill="#4ADE80" xml:space="preserve">          //////                                                                                           \\\\\</text>
+<text x="0" y="264.0" fill="#4ADE80" xml:space="preserve">\\\^+**/////                                                                                                  \\</text></g>
+</g>
+    </g>
+
+    <!-- Camada 3: Colinas em primeiro plano com brilho verde fósforo (travelling 18s) -->
+    <g class="layer-near" filter="url(#phosphor-glow)">
+      <g class="mono terrain-text">
+  <g>
+<text x="0" y="251.0" fill="#22C55E" xml:space="preserve">                &amp;&amp;====+***                                                                                      </text>
+<text x="0" y="264.0" fill="#22C55E" xml:space="preserve">          #%&amp;&amp;==++***▒▒###%%%%                                                                                  </text>
+<text x="0" y="277.0" fill="#22C55E" xml:space="preserve">   ++*▒#%%&amp;=++*▒▒▒###%%&amp;&amp;&amp;=======&amp;                                                                              </text>
+<text x="0" y="290.0" fill="#22C55E" xml:space="preserve">++*▒##%&amp;=++*▒&amp;&amp;WM▓▓@##%%%&amp;&amp;&amp;******+++                             *▒▒▒##%            ▒▒##%%&amp;&amp;==+++***▒▒▒###%%&amp;&amp;=</text>
+<text x="0" y="303.0" fill="#22C55E" xml:space="preserve">▒##%&amp;&amp;=@#%&amp;WMM▓@##%&amp;&amp;WWMMM▓▓▓▓▓▓##▒▒▒***+               ==++**▒▒##%%%%&amp;&amp;===++++**▒▒##%%&amp;&amp;==++**▒▒▒###%%&amp;&amp;&amp;===++*</text>
+<text x="0" y="316.0" fill="#22C55E" xml:space="preserve">M▓▓@##%&amp;WM▓▓@#%&amp;&amp;WMM▓@@@###%%%%%%%%%%###▒▒▒▒▒**▒▒##%&amp;==+**▒##%%&amp;&amp;&amp;===+++***▒▒▒###%%&amp;&amp;==++**▒▒#▓▓@@##%%&amp;&amp;WMM▓▓@@#</text>
+<text x="0" y="238.0" fill="#00FF66" xml:space="preserve">              ////+=~*#%\\\                                                                                     </text>
+<text x="0" y="251.0" fill="#00FF66" xml:space="preserve">        ////////          \\\\\                                                                                 </text>
+<text x="0" y="264.0" fill="#00FF66" xml:space="preserve">#+=///////                    \\\\                                                               ^%%+~~^#      ^</text>
+<text x="0" y="277.0" fill="#00FF66" xml:space="preserve">+==                               \\\\                        /%+~~*^%%+~~*#%%==**##%+~~*##++=~^^#++=**^#++=**^%</text>
+<text x="0" y="290.0" fill="#00FF66" xml:space="preserve">                                     \\\\\            /////////+~~       *^#+==~^#%++                           </text>
+<text x="0" y="303.0" fill="#00FF66" xml:space="preserve">                                         \\\\#%++~*/////                                                        </text></g>
+  <g transform="translate(900.00, 0)">
+<text x="0" y="251.0" fill="#22C55E" xml:space="preserve">                &amp;&amp;====+***                                                                                      </text>
+<text x="0" y="264.0" fill="#22C55E" xml:space="preserve">          #%&amp;&amp;==++***▒▒###%%%%                                                                                  </text>
+<text x="0" y="277.0" fill="#22C55E" xml:space="preserve">   ++*▒#%%&amp;=++*▒▒▒###%%&amp;&amp;&amp;=======&amp;                                                                              </text>
+<text x="0" y="290.0" fill="#22C55E" xml:space="preserve">++*▒##%&amp;=++*▒&amp;&amp;WM▓▓@##%%%&amp;&amp;&amp;******+++                             *▒▒▒##%            ▒▒##%%&amp;&amp;==+++***▒▒▒###%%&amp;&amp;=</text>
+<text x="0" y="303.0" fill="#22C55E" xml:space="preserve">▒##%&amp;&amp;=@#%&amp;WMM▓@##%&amp;&amp;WWMMM▓▓▓▓▓▓##▒▒▒***+               ==++**▒▒##%%%%&amp;&amp;===++++**▒▒##%%&amp;&amp;==++**▒▒▒###%%&amp;&amp;&amp;===++*</text>
+<text x="0" y="316.0" fill="#22C55E" xml:space="preserve">M▓▓@##%&amp;WM▓▓@#%&amp;&amp;WMM▓@@@###%%%%%%%%%%###▒▒▒▒▒**▒▒##%&amp;==+**▒##%%&amp;&amp;&amp;===+++***▒▒▒###%%&amp;&amp;==++**▒▒#▓▓@@##%%&amp;&amp;WMM▓▓@@#</text>
+<text x="0" y="238.0" fill="#00FF66" xml:space="preserve">              ////+=~*#%\\\                                                                                     </text>
+<text x="0" y="251.0" fill="#00FF66" xml:space="preserve">        ////////          \\\\\                                                                                 </text>
+<text x="0" y="264.0" fill="#00FF66" xml:space="preserve">#+=///////                    \\\\                                                               ^%%+~~^#      ^</text>
+<text x="0" y="277.0" fill="#00FF66" xml:space="preserve">+==                               \\\\                        /%+~~*^%%+~~*#%%==**##%+~~*##++=~^^#++=**^#++=**^%</text>
+<text x="0" y="290.0" fill="#00FF66" xml:space="preserve">                                     \\\\\            /////////+~~       *^#+==~^#%++                           </text>
+<text x="0" y="303.0" fill="#00FF66" xml:space="preserve">                                         \\\\#%++~*/////                                                        </text></g>
+</g>
+    </g>
+
+    <!-- Partículas cintilando sobre o relevo -->
+    <g filter="url(#phosphor-glow)">
+  <text x="368.6" y="194.0" class="mono glint" font-size="12" fill="#86EFAC" style="animation-duration:2.23s;animation-delay:0.87s;">·</text>
+  <text x="670.4" y="201.4" class="mono glint" font-size="12" fill="#86EFAC" style="animation-duration:2.72s;animation-delay:2.40s;">:</text>
+  <text x="482.8" y="301.1" class="mono glint" font-size="12" fill="#86EFAC" style="animation-duration:2.97s;animation-delay:1.48s;">+</text>
+  <text x="546.0" y="196.4" class="mono glint" font-size="12" fill="#86EFAC" style="animation-duration:3.96s;animation-delay:1.31s;">*</text>
+  <text x="355.1" y="263.9" class="mono glint" font-size="12" fill="#86EFAC" style="animation-duration:2.17s;animation-delay:2.31s;">~</text>
+  <text x="746.8" y="214.1" class="mono glint" font-size="12" fill="#86EFAC" style="animation-duration:4.07s;animation-delay:1.85s;">░</text>
+  <text x="682.8" y="233.0" class="mono glint" font-size="12" fill="#86EFAC" style="animation-duration:2.77s;animation-delay:0.94s;">·</text>
+  <text x="32.5" y="194.5" class="mono glint" font-size="12" fill="#86EFAC" style="animation-duration:4.17s;animation-delay:1.87s;">:</text>
+  <text x="417.8" y="295.5" class="mono glint" font-size="12" fill="#86EFAC" style="animation-duration:3.25s;animation-delay:3.42s;">+</text>
+  <text x="329.2" y="196.3" class="mono glint" font-size="12" fill="#86EFAC" style="animation-duration:4.01s;animation-delay:0.56s;">*</text>
+  <text x="697.5" y="251.3" class="mono glint" font-size="12" fill="#86EFAC" style="animation-duration:4.16s;animation-delay:3.30s;">~</text>
+  <text x="585.9" y="170.4" class="mono glint" font-size="12" fill="#86EFAC" style="animation-duration:1.86s;animation-delay:1.66s;">░</text>
+  <text x="721.1" y="176.8" class="mono glint" font-size="12" fill="#86EFAC" style="animation-duration:2.82s;animation-delay:0.30s;">·</text>
+  <text x="288.7" y="165.8" class="mono glint" font-size="12" fill="#86EFAC" style="animation-duration:2.59s;animation-delay:1.83s;">:</text>
+  <text x="196.3" y="279.1" class="mono glint" font-size="12" fill="#86EFAC" style="animation-duration:1.93s;animation-delay:0.74s;">+</text>
+  <text x="244.4" y="223.6" class="mono glint" font-size="12" fill="#86EFAC" style="animation-duration:3.63s;animation-delay:1.24s;">*</text>
+  <text x="615.4" y="298.7" class="mono glint" font-size="12" fill="#86EFAC" style="animation-duration:2.11s;animation-delay:3.02s;">~</text>
+  <text x="534.5" y="273.3" class="mono glint" font-size="12" fill="#86EFAC" style="animation-duration:3.26s;animation-delay:1.43s;">░</text>
+  <text x="107.8" y="185.8" class="mono glint" font-size="12" fill="#86EFAC" style="animation-duration:2.22s;animation-delay:0.62s;">·</text>
+  <text x="149.4" y="195.1" class="mono glint" font-size="12" fill="#86EFAC" style="animation-duration:3.15s;animation-delay:2.70s;">:</text>
+  <text x="702.7" y="287.7" class="mono glint" font-size="12" fill="#86EFAC" style="animation-duration:2.08s;animation-delay:2.88s;">+</text>
+  <text x="183.7" y="175.5" class="mono glint" font-size="12" fill="#86EFAC" style="animation-duration:2.49s;animation-delay:2.05s;">*</text>
+  <text x="66.4" y="196.4" class="mono glint" font-size="12" fill="#86EFAC" style="animation-duration:2.76s;animation-delay:2.88s;">~</text>
+  <text x="364.7" y="225.0" class="mono glint" font-size="12" fill="#86EFAC" style="animation-duration:2.69s;animation-delay:0.32s;">░</text>
+  <text x="771.9" y="298.8" class="mono glint" font-size="12" fill="#86EFAC" style="animation-duration:3.53s;animation-delay:1.40s;">·</text>
+  <text x="402.5" y="210.2" class="mono glint" font-size="12" fill="#86EFAC" style="animation-duration:3.37s;animation-delay:2.29s;">:</text>
+  <text x="289.4" y="291.8" class="mono glint" font-size="12" fill="#86EFAC" style="animation-duration:3.53s;animation-delay:0.77s;">+</text>
+  <text x="712.3" y="262.8" class="mono glint" font-size="12" fill="#86EFAC" style="animation-duration:2.40s;animation-delay:1.04s;">*</text>
+  <text x="663.3" y="176.6" class="mono glint" font-size="12" fill="#86EFAC" style="animation-duration:2.85s;animation-delay:3.37s;">~</text>
+  <text x="243.3" y="238.0" class="mono glint" font-size="12" fill="#86EFAC" style="animation-duration:3.98s;animation-delay:3.06s;">░</text>
+  <text x="694.4" y="242.3" class="mono glint" font-size="12" fill="#86EFAC" style="animation-duration:4.03s;animation-delay:0.90s;">·</text>
+  <text x="773.6" y="224.4" class="mono glint" font-size="12" fill="#86EFAC" style="animation-duration:3.38s;animation-delay:2.14s;">:</text>
+  <text x="265.4" y="263.3" class="mono glint" font-size="12" fill="#86EFAC" style="animation-duration:3.25s;animation-delay:3.46s;">+</text>
+  <text x="591.4" y="228.8" class="mono glint" font-size="12" fill="#86EFAC" style="animation-duration:2.71s;animation-delay:3.11s;">*</text>
+  <text x="318.9" y="261.7" class="mono glint" font-size="12" fill="#86EFAC" style="animation-duration:3.47s;animation-delay:3.38s;">~</text>
+  <text x="189.9" y="261.4" class="mono glint" font-size="12" fill="#86EFAC" style="animation-duration:2.21s;animation-delay:2.24s;">░</text>
+    </g>
+
+    <!-- Scanlines CRT sutis -->
+    <rect x="14" y="48" width="872" height="298" fill="url(#crt-scanlines)" />
+
+    <!-- Caixa de legenda estilo quadrinhos (canto superior esquerdo) -->
+    <rect x="29" y="63" width="382" height="44" rx="2" fill="#000000" opacity="0.88" />
+    <rect x="26" y="60" width="382" height="44" rx="2" fill="#03120B" stroke="#00FF66" stroke-width="2" />
+    <text x="38" y="78" class="mono" font-size="11.5" font-weight="700" fill="#00FF66" filter="url(#phosphor-glow)">&gt; construindo código no escuro do terminal...</text>
+    <text x="38" y="95" class="mono" font-size="11" fill="#86EFAC">&gt; projetos públicos &amp; privados em movimento<tspan class="cursor">█</tspan></text>
+
+    <!-- Selo de quadrinhos no canto inferior direito -->
+    <rect x="646" y="313" width="228" height="24" rx="2" fill="#000000" opacity="0.9" />
+    <rect x="643" y="310" width="228" height="24" rx="2" fill="#03120B" stroke="#00FF66" stroke-width="1.8" />
+    <text x="757" y="326" class="mono" font-size="10.5" font-weight="700" fill="#00FF66" text-anchor="middle">● LIVE ASCII • SYNC A CADA 1H</text>
+  </g>
+</svg>

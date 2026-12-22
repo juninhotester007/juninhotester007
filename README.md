@@ -1,11 +1,11 @@
 <div align="center">
-  <img src="./assets/comic-hero.svg" alt="Capa em quadrinhos com animação ASCII de juninhotester007" width="100%" />
+  <img src="./assets/ascii-landscape.svg" alt="Paisagem animada em arte ASCII verde fósforo com colinas em travelling lateral lento" width="100%" />
 </div>
 
 <br />
 
 <div align="center">
-  <img src="./assets/comic-stats.svg" alt="Painel em quadrinhos ASCII com linguagens trabalhadas e radar de atividade (público + privado)" width="100%" />
+  <img src="./assets/comic-stats.svg" alt="Painel em quadrinhos ASCII verde fósforo com linguagens trabalhadas e radar de atividade (público + privado)" width="100%" />
 </div>
 
 <br />
@@ -18,14 +18,8 @@
   </picture>
 </div>
 
-<br />
-
-<div align="center">
-  <img src="./assets/metrics-overview.svg" alt="Calendário isométrico 3D de contribuições e hábitos de código" width="100%" />
-</div>
-
 ---
 
 <div align="center">
-  <sub>★ THE CODE CHRONICLES — Quadrinhos ASCII + telemetria agregada de repositórios públicos e privados, atualizados automaticamente a cada hora via GitHub Actions. ★</sub>
+  <sub>★ ASCII HORIZON — Paisagem em caracteres cintilantes + telemetria real de repositórios públicos e privados, atualizada automaticamente a cada hora. ★</sub>
 </div>
