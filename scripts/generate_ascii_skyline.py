@@ -470,60 +470,61 @@ def generate_svg() -> str:
       animation: blink 0.95s steps(1, end) infinite;
     }}
 
-    /* ========== SURPRESAS TEMPORIZADAS (CICLO DE 64s) ========== */
+    /* ========== SURPRESAS IMPREVISÍVEIS (CICLOS LONGOS COM NÚMEROS PRIMOS) ========== */
+    /* Ciclos primos (113s, 149s, 173s, 211s) impedem repetição previsível de ordem e intervalo */
 
-    /* 1. Escalador balançando na teia (6% - 17% do ciclo) */
+    /* 1. Escalador balançando na teia — ciclo de 113s (~7s visível), começa aos 14s */
     @keyframes web-swing {{
-      0%, 5.5% {{ opacity: 0; transform: rotate(68deg); }}
-      7% {{ opacity: 1; transform: rotate(56deg); }}
-      11.5% {{ opacity: 1; transform: rotate(0deg); }}
-      16% {{ opacity: 1; transform: rotate(-60deg); }}
-      17.5%, 100% {{ opacity: 0; transform: rotate(-72deg); }}
+      0% {{ opacity: 0; transform: rotate(68deg); }}
+      0.8% {{ opacity: 1; transform: rotate(56deg); }}
+      3.1% {{ opacity: 1; transform: rotate(0deg); }}
+      5.5% {{ opacity: 1; transform: rotate(-60deg); }}
+      6.4%, 100% {{ opacity: 0; transform: rotate(-72deg); }}
     }}
     .ee-web {{
       transform-origin: 460px 10px;
       opacity: 0;
-      animation: web-swing 64s ease-in-out infinite;
+      animation: web-swing 113s ease-in-out 14s infinite;
     }}
 
-    /* 2. Sinal do morcego no céu + vigilante no telhado (27% - 41% do ciclo) */
+    /* 2. Sinal do morcego no céu + vigilante — ciclo de 149s (~9s visível), começa aos 47s */
     @keyframes bat-signal {{
-      0%, 26.5% {{ opacity: 0; }}
-      28.5% {{ opacity: 0.95; }}
-      30% {{ opacity: 0.72; }}
-      31.5% {{ opacity: 1; }}
-      38.5% {{ opacity: 0.92; }}
-      41%, 100% {{ opacity: 0; }}
+      0% {{ opacity: 0; }}
+      0.9% {{ opacity: 0.95; }}
+      1.6% {{ opacity: 0.72; }}
+      2.3% {{ opacity: 1; }}
+      5.2% {{ opacity: 0.92; }}
+      6.2%, 100% {{ opacity: 0; }}
     }}
     .ee-bat {{
       opacity: 0;
-      animation: bat-signal 64s ease-in-out infinite;
+      animation: bat-signal 149s ease-in-out 47s infinite;
     }}
 
-    /* 3. Herói voador supersônico cruzando o céu (52% - 61% do ciclo) */
+    /* 3. Herói voador supersônico — ciclo de 173s (~5.5s visível), começa aos 89s */
     @keyframes super-fly {{
-      0%, 51.5% {{ opacity: 0; transform: translate(-180px, 240px) rotate(-12deg); }}
-      52.5% {{ opacity: 1; transform: translate(-80px, 218px) rotate(-12deg); }}
-      59.5% {{ opacity: 1; transform: translate(940px, 28px) rotate(-12deg); }}
-      61%, 100% {{ opacity: 0; transform: translate(1040px, 10px) rotate(-12deg); }}
+      0% {{ opacity: 0; transform: translate(-180px, 240px) rotate(-12deg); }}
+      0.4% {{ opacity: 1; transform: translate(-80px, 218px) rotate(-12deg); }}
+      2.9% {{ opacity: 1; transform: translate(940px, 28px) rotate(-12deg); }}
+      3.4%, 100% {{ opacity: 0; transform: translate(1040px, 10px) rotate(-12deg); }}
     }}
     .ee-super {{
       opacity: 0;
-      animation: super-fly 64s linear infinite;
+      animation: super-fly 173s linear 89s infinite;
     }}
 
-    /* 4. OVNI ASCII silencioso cruzando o horizonte (76% - 91% do ciclo) */
+    /* 4. OVNI ASCII silencioso — ciclo de 211s (~10s visível), começa aos 132s */
     @keyframes ufo-cruise {{
-      0%, 75.5% {{ opacity: 0; transform: translate(940px, 68px); }}
-      77.5% {{ opacity: 0.95; transform: translate(840px, 62px); }}
-      81% {{ opacity: 0.95; transform: translate(560px, 76px); }}
-      85% {{ opacity: 0.95; transform: translate(260px, 60px); }}
-      89% {{ opacity: 0.9; transform: translate(-40px, 74px); }}
-      91%, 100% {{ opacity: 0; transform: translate(-150px, 70px); }}
+      0% {{ opacity: 0; transform: translate(940px, 68px); }}
+      0.7% {{ opacity: 0.95; transform: translate(840px, 62px); }}
+      1.8% {{ opacity: 0.95; transform: translate(560px, 76px); }}
+      3.1% {{ opacity: 0.95; transform: translate(260px, 60px); }}
+      4.3% {{ opacity: 0.9; transform: translate(-40px, 74px); }}
+      4.9%, 100% {{ opacity: 0; transform: translate(-150px, 70px); }}
     }}
     .ee-ufo {{
       opacity: 0;
-      animation: ufo-cruise 64s linear infinite;
+      animation: ufo-cruise 211s linear 132s infinite;
     }}
   </style>
 
