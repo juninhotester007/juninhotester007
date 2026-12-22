@@ -379,6 +379,12 @@ def generate_svg() -> str:
       <stop offset="100%" stop-color="#020504" />
     </radialGradient>
 
+    <linearGradient id="bat-beam" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00FF66" stop-opacity="0.22" />
+      <stop offset="55%" stop-color="#00FF66" stop-opacity="0.11" />
+      <stop offset="100%" stop-color="#00FF66" stop-opacity="0.03" />
+    </linearGradient>
+
     <clipPath id="stage-clip">
       <rect x="10" y="10" width="880" height="330" rx="6" />
     </clipPath>
@@ -463,6 +469,62 @@ def generate_svg() -> str:
     .cursor {{
       animation: blink 0.95s steps(1, end) infinite;
     }}
+
+    /* ========== SURPRESAS TEMPORIZADAS (CICLO DE 64s) ========== */
+
+    /* 1. Escalador balançando na teia (6% - 17% do ciclo) */
+    @keyframes web-swing {{
+      0%, 5.5% {{ opacity: 0; transform: rotate(68deg); }}
+      7% {{ opacity: 1; transform: rotate(56deg); }}
+      11.5% {{ opacity: 1; transform: rotate(0deg); }}
+      16% {{ opacity: 1; transform: rotate(-60deg); }}
+      17.5%, 100% {{ opacity: 0; transform: rotate(-72deg); }}
+    }}
+    .ee-web {{
+      transform-origin: 460px 10px;
+      opacity: 0;
+      animation: web-swing 64s ease-in-out infinite;
+    }}
+
+    /* 2. Sinal do morcego no céu + vigilante no telhado (27% - 41% do ciclo) */
+    @keyframes bat-signal {{
+      0%, 26.5% {{ opacity: 0; }}
+      28.5% {{ opacity: 0.95; }}
+      30% {{ opacity: 0.72; }}
+      31.5% {{ opacity: 1; }}
+      38.5% {{ opacity: 0.92; }}
+      41%, 100% {{ opacity: 0; }}
+    }}
+    .ee-bat {{
+      opacity: 0;
+      animation: bat-signal 64s ease-in-out infinite;
+    }}
+
+    /* 3. Herói voador supersônico cruzando o céu (52% - 61% do ciclo) */
+    @keyframes super-fly {{
+      0%, 51.5% {{ opacity: 0; transform: translate(-180px, 240px) rotate(-12deg); }}
+      52.5% {{ opacity: 1; transform: translate(-80px, 218px) rotate(-12deg); }}
+      59.5% {{ opacity: 1; transform: translate(940px, 28px) rotate(-12deg); }}
+      61%, 100% {{ opacity: 0; transform: translate(1040px, 10px) rotate(-12deg); }}
+    }}
+    .ee-super {{
+      opacity: 0;
+      animation: super-fly 64s linear infinite;
+    }}
+
+    /* 4. OVNI ASCII silencioso cruzando o horizonte (76% - 91% do ciclo) */
+    @keyframes ufo-cruise {{
+      0%, 75.5% {{ opacity: 0; transform: translate(940px, 68px); }}
+      77.5% {{ opacity: 0.95; transform: translate(840px, 62px); }}
+      81% {{ opacity: 0.95; transform: translate(560px, 76px); }}
+      85% {{ opacity: 0.95; transform: translate(260px, 60px); }}
+      89% {{ opacity: 0.9; transform: translate(-40px, 74px); }}
+      91%, 100% {{ opacity: 0; transform: translate(-150px, 70px); }}
+    }}
+    .ee-ufo {{
+      opacity: 0;
+      animation: ufo-cruise 64s linear infinite;
+    }}
   </style>
 
   <!-- Moldura terminal -->
@@ -493,14 +555,58 @@ def generate_svg() -> str:
       {far_city}
     </g>
 
+    <!-- Surpresa 2: Holofote do morcego no céu -->
+    <g class="ee-bat">
+      <polygon points="210,340 432,52 572,102" fill="url(#bat-beam)" />
+      <ellipse cx="502" cy="78" rx="64" ry="26" fill="#00FF66" opacity="0.13" filter="url(#moon-glow)" />
+      <g class="mono" font-size="11.5" font-weight="700" fill="#00FF66" filter="url(#phosphor-glow)" xml:space="preserve">
+        <text x="456" y="72"> _/\\   /\\_ </text>
+        <text x="456" y="84">/   \\v/   \\</text>
+        <text x="456" y="96"> \\_/\\_/\\_/ </text>
+      </g>
+    </g>
+
+    <!-- Surpresa 3: Voador supersônico com capa cruzando o céu -->
+    <g class="ee-super mono" font-size="11.5" font-weight="700" filter="url(#phosphor-glow)" xml:space="preserve">
+      <text x="0" y="0" fill="#4ADE80">  · ─ ══ ~~~\\  </text>
+      <text x="0" y="12" fill="#00FF66">─ ═══ ~~~~&gt;==o/</text>
+      <text x="0" y="24" fill="#4ADE80">  · ─ ══ ~~~/  </text>
+    </g>
+
+    <!-- Surpresa 4: OVNI ASCII com feixe cintilante -->
+    <g class="ee-ufo mono" font-size="11" filter="url(#phosphor-glow)" xml:space="preserve">
+      <text x="0" y="0" fill="#86EFAC">   _.---._   </text>
+      <text x="0" y="12" fill="#00FF66">.-' o o o '-.</text>
+      <text x="0" y="24" fill="#4ADE80">'-----------'</text>
+      <text x="0" y="36" fill="#22C55E" opacity="0.65">   ░ ▒ ▓ ░   </text>
+      <text x="0" y="48" fill="#15803D" opacity="0.45">    ░ ▒ ░    </text>
+    </g>
+
     <!-- Camada 2: Skyline intermediária (34s) -->
     <g class="layer-mid" opacity="0.94">
       {mid_city}
     </g>
 
+    <!-- Surpresa 1: Escalador balançando na teia entre os prédios -->
+    <g class="ee-web" filter="url(#phosphor-glow)">
+      <line x1="460" y1="10" x2="460" y2="178" stroke="#86EFAC" stroke-width="1.3" stroke-dasharray="4 3" opacity="0.85" />
+      <g class="mono" font-size="12" font-weight="700" fill="#00FF66" xml:space="preserve">
+        <text x="444" y="186">  \\o/ </text>
+        <text x="444" y="198">  /|\\ </text>
+        <text x="444" y="210">  / &gt; </text>
+      </g>
+    </g>
+
     <!-- Camada 3: Primeiro plano verde fósforo (19s) -->
     <g class="layer-near" filter="url(#phosphor-glow)">
       {near_city}
+    </g>
+
+    <!-- Vigilante encapuzado observando a cidade durante o sinal -->
+    <g class="ee-bat mono" font-size="12" font-weight="700" fill="#00FF66" filter="url(#phosphor-glow)" xml:space="preserve">
+      <text x="164" y="286">  /^\\  </text>
+      <text x="164" y="298"> /| |\\ </text>
+      <text x="164" y="310">/ /|\\ \\</text>
     </g>
 
     <!-- Reflexo úmido na base -->
