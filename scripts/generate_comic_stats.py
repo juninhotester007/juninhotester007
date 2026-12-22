@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Gera o painel em estilo terminal verde fósforo + arte ASCII com linguagens e
-estatísticas reais do GitHub (sem expor nomes ou código de projetos)."""
+"""Gera o painel em estilo terminal verde fósforo + arte ASCII com linguagens,
+animações contínuas de terminal CRT e estatísticas reais do GitHub."""
 
 import datetime
 import html
@@ -223,33 +223,35 @@ def render_svg(stats: dict) -> str:
     else:
         for idx, lang in enumerate(langs):
             y = start_y + idx * row_step
-            delay = f"{idx * 0.08:.2f}s"
+            enter_delay = f"{idx * 0.08:.2f}s"
+            wave_delay = f"{idx * 0.38:.2f}s"
             name = html.escape(lang["name"][:12])
             color = html.escape(lang["color"])
             filled, empty = make_ascii_bar(lang["pct"], width=15)
             pct_str = f"{lang['pct']:5.1f}%"
             repo_label = f"{lang['repos']}p"
             lang_rows_svg.append(
-                f'  <g class="lang-row" style="animation-delay: {delay};">\n'
-                f'    <circle cx="34" cy="{y - 4}" r="4.5" fill="{color}" />\n'
+                f'  <g class="lang-row" style="animation-delay: {enter_delay};">\n'
+                f'    <rect x="24" y="{y - 16}" width="414" height="23" rx="3" fill="#00FF66" class="row-glow" style="animation-delay: {wave_delay};" />\n'
+                f'    <circle cx="34" cy="{y - 4}" r="4.5" fill="{color}" class="dot-pulse" style="animation-delay: {wave_delay};" />\n'
                 f'    <text x="48" y="{y}" class="mono" font-size="12.5" font-weight="700" fill="#ECFDF5">{name}</text>\n'
-                f'    <text x="164" y="{y}" class="mono" font-size="12.5" xml:space="preserve">'
+                f'    <text x="164" y="{y}" class="mono bar-shimmer" font-size="12.5" style="animation-delay: {wave_delay};" xml:space="preserve">'
                 f'<tspan fill="#166534">[</tspan>'
-                f'<tspan fill="{color}">{filled}</tspan>'
+                f'<tspan fill="{color}" filter="url(#green-glow)">{filled}</tspan>'
                 f'<tspan fill="#14532D">{empty}</tspan>'
                 f'<tspan fill="#166534">]</tspan></text>\n'
-                f'    <text x="378" y="{y}" class="mono" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end">{pct_str}</text>\n'
+                f'    <text x="378" y="{y}" class="mono pct-pulse" font-size="12" font-weight="700" fill="#00FF66" text-anchor="end" style="animation-delay: {wave_delay};">{pct_str}</text>\n'
                 f'    <rect x="388" y="{y - 13}" width="44" height="17" rx="2" fill="#052E16" stroke="#16A34A" stroke-width="1" />\n'
                 f'    <text x="410" y="{y - 1}" class="mono" font-size="10" font-weight="700" fill="#86EFAC" text-anchor="middle">{repo_label}</text>\n'
                 f'  </g>'
             )
 
     level_map = {
-        "NONE": ("·", "#14532D", False),
-        "FIRST_QUARTILE": ("░", "#15803D", False),
-        "SECOND_QUARTILE": ("▒", "#22C55E", False),
-        "THIRD_QUARTILE": ("▓", "#4ADE80", False),
-        "FOURTH_QUARTILE": ("█", "#00FF66", True),
+        "NONE": ("·", "#14532D", 0),
+        "FIRST_QUARTILE": ("░", "#15803D", 1),
+        "SECOND_QUARTILE": ("▒", "#22C55E", 2),
+        "THIRD_QUARTILE": ("▓", "#4ADE80", 3),
+        "FOURTH_QUARTILE": ("█", "#00FF66", 4),
     }
     heatmap_svg = []
     weeks = stats["weeks"]
@@ -261,20 +263,30 @@ def render_svg(stats: dict) -> str:
     for w_idx, week in enumerate(weeks):
         days = week["contributionDays"]
         for d_idx, day in enumerate(days):
-            char, color, hot = level_map.get(
-                day["contributionLevel"], ("·", "#14532D", False)
+            char, color, lvl = level_map.get(
+                day["contributionLevel"], ("·", "#14532D", 0)
             )
             x = base_x + w_idx * col_w
             y = base_y + d_idx * row_h
-            cls = "mono hot-cell" if hot else "mono"
-            heatmap_svg.append(
-                f'  <text x="{x:.1f}" y="{y}" class="{cls}" font-size="13" fill="{color}" text-anchor="middle">{char}</text>'
-            )
+            if lvl >= 3:
+                delay = f"{((w_idx * 0.19 + d_idx * 0.31) % 3.2):.2f}s"
+                heatmap_svg.append(
+                    f'  <text x="{x:.1f}" y="{y}" class="mono hot-cell" font-size="13" fill="{color}" text-anchor="middle" style="animation-delay:{delay};">{char}</text>'
+                )
+            elif lvl == 2:
+                delay = f"{((w_idx * 0.27 + d_idx * 0.23) % 4.0):.2f}s"
+                heatmap_svg.append(
+                    f'  <text x="{x:.1f}" y="{y}" class="mono warm-cell" font-size="13" fill="{color}" text-anchor="middle" style="animation-delay:{delay};">{char}</text>'
+                )
+            else:
+                heatmap_svg.append(
+                    f'  <text x="{x:.1f}" y="{y}" class="mono" font-size="13" fill="{color}" text-anchor="middle">{char}</text>'
+                )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" role="img" aria-label="Linguagens e atividade em estilo terminal ASCII de {html.escape(USERNAME)}">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" role="img" aria-label="Linguagens e atividade em estilo terminal ASCII animado de {html.escape(USERNAME)}">
   <defs>
-    <filter id="green-glow" x="-10%" y="-10%" width="120%" height="120%">
-      <feGaussianBlur stdDeviation="1.4" result="blur" />
+    <filter id="green-glow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="1.35" result="blur" />
       <feMerge>
         <feMergeNode in="blur" />
         <feMergeNode in="SourceGraphic" />
@@ -287,6 +299,17 @@ def render_svg(stats: dict) -> str:
       <stop offset="0%" stop-color="#04150C" />
       <stop offset="100%" stop-color="#020805" />
     </linearGradient>
+    <linearGradient id="scan-beam" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00FF66" stop-opacity="0" />
+      <stop offset="50%" stop-color="#00FF66" stop-opacity="0.11" />
+      <stop offset="100%" stop-color="#00FF66" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="clip-left-panel">
+      <rect x="12" y="56" width="442" height="352" rx="4" />
+    </clipPath>
+    <clipPath id="clip-right-panel">
+      <rect x="470" y="56" width="418" height="352" rx="4" />
+    </clipPath>
   </defs>
 
   <style>
@@ -297,20 +320,101 @@ def render_svg(stats: dict) -> str:
       font-family: 'Fira Code', 'JetBrains Mono', 'Trebuchet MS', monospace;
       font-weight: 800;
     }}
+
+    /* Entrada suave em cascata */
     @keyframes fadeSlide {{
       from {{ opacity: 0; transform: translateX(-8px); }}
       to {{ opacity: 1; transform: translateX(0); }}
     }}
     .lang-row {{
       opacity: 0;
-      animation: fadeSlide 0.5s ease-out forwards;
+      animation: fadeSlide 0.55s ease-out forwards;
     }}
+
+    /* Destaque suave percorrendo as linhas de linguagens em onda contínua */
+    @keyframes rowWave {{
+      0%, 100% {{ opacity: 0; }}
+      14% {{ opacity: 0.085; }}
+      28% {{ opacity: 0; }}
+    }}
+    .row-glow {{
+      opacity: 0;
+      animation: rowWave 4.6s ease-in-out infinite;
+    }}
+
+    /* Pulso contínuo nos indicadores e barras ASCII */
+    @keyframes barWave {{
+      0%, 100% {{ opacity: 0.78; }}
+      14% {{ opacity: 1; }}
+      32% {{ opacity: 0.82; }}
+    }}
+    .bar-shimmer {{
+      animation: barWave 4.6s ease-in-out infinite;
+    }}
+
+    @keyframes dotBlink {{
+      0%, 100% {{ opacity: 0.72; }}
+      14% {{ opacity: 1; }}
+      30% {{ opacity: 0.75; }}
+    }}
+    .dot-pulse {{
+      animation: dotBlink 4.6s ease-in-out infinite;
+    }}
+
+    @keyframes pctGlow {{
+      0%, 100% {{ opacity: 0.76; }}
+      14% {{ opacity: 1; }}
+      30% {{ opacity: 0.8; }}
+    }}
+    .pct-pulse {{
+      animation: pctGlow 4.6s ease-in-out infinite;
+    }}
+
+    /* Feixe de varredura CRT descendo suavemente pelos painéis */
+    @keyframes scanSweep {{
+      0% {{ transform: translateY(-60px); }}
+      100% {{ transform: translateY(390px); }}
+    }}
+    .crt-beam-left {{
+      animation: scanSweep 5.8s linear infinite;
+    }}
+    .crt-beam-right {{
+      animation: scanSweep 7.2s linear 1.4s infinite;
+    }}
+
+    /* Cintilação orgânica no radar ASCII */
     @keyframes hotPulse {{
       0%, 100% {{ opacity: 1; }}
-      50% {{ opacity: 0.35; }}
+      50% {{ opacity: 0.32; }}
     }}
     .hot-cell {{
-      animation: hotPulse 2.1s ease-in-out infinite;
+      animation: hotPulse 2.3s ease-in-out infinite;
+    }}
+
+    @keyframes warmPulse {{
+      0%, 100% {{ opacity: 0.95; }}
+      50% {{ opacity: 0.48; }}
+    }}
+    .warm-cell {{
+      animation: warmPulse 3.4s ease-in-out infinite;
+    }}
+
+    /* Cursor de terminal piscando */
+    @keyframes blink {{
+      0%, 49% {{ opacity: 1; }}
+      50%, 100% {{ opacity: 0; }}
+    }}
+    .cursor {{
+      animation: blink 0.95s steps(1, end) infinite;
+    }}
+
+    /* LED de status pulsando */
+    @keyframes liveDot {{
+      0%, 100% {{ opacity: 1; }}
+      50% {{ opacity: 0.25; }}
+    }}
+    .live-led {{
+      animation: liveDot 1.6s ease-in-out infinite;
     }}
   </style>
 
@@ -321,9 +425,14 @@ def render_svg(stats: dict) -> str:
   <rect x="10" y="10" width="446" height="400" rx="6" fill="url(#term-panel)" stroke="#00FF66" stroke-width="2" />
   <rect x="12" y="12" width="442" height="396" rx="5" fill="url(#scanlines-stats)" />
 
-  <text x="28" y="42" class="mono" font-size="13.5" font-weight="700" fill="#00FF66" filter="url(#green-glow)">&gt; LINGUAGENS</text>
+  <text x="28" y="42" class="mono" font-size="13.5" font-weight="700" fill="#00FF66" filter="url(#green-glow)">&gt; LINGUAGENS<tspan class="cursor">_</tspan></text>
   <text x="436" y="42" class="mono" font-size="11" font-weight="700" fill="#86EFAC" text-anchor="end">{unique_langs} total</text>
   <line x1="26" y1="54" x2="438" y2="54" stroke="#166534" stroke-width="1.2" />
+
+  <!-- Varredura CRT contínua no painel esquerdo -->
+  <g clip-path="url(#clip-left-panel)">
+    <rect x="12" y="56" width="442" height="44" fill="url(#scan-beam)" class="crt-beam-left" />
+  </g>
 
 {chr(10).join(lang_rows_svg)}
 
@@ -333,9 +442,15 @@ def render_svg(stats: dict) -> str:
   <rect x="468" y="10" width="422" height="400" rx="6" fill="url(#term-panel)" stroke="#00FF66" stroke-width="2" />
   <rect x="470" y="12" width="418" height="396" rx="5" fill="url(#scanlines-stats)" />
 
-  <text x="486" y="42" class="mono" font-size="13.5" font-weight="700" fill="#00FF66" filter="url(#green-glow)">&gt; ATIVIDADE</text>
+  <text x="486" y="42" class="mono" font-size="13.5" font-weight="700" fill="#00FF66" filter="url(#green-glow)">&gt; ATIVIDADE<tspan class="cursor">_</tspan></text>
+  <circle cx="722" cy="38" r="3.5" fill="#00FF66" class="live-led" filter="url(#green-glow)" />
   <text x="872" y="42" class="mono" font-size="10.5" fill="#86EFAC" text-anchor="end">{now_str}</text>
   <line x1="484" y1="54" x2="874" y2="54" stroke="#166534" stroke-width="1.2" />
+
+  <!-- Varredura CRT contínua no painel direito -->
+  <g clip-path="url(#clip-right-panel)">
+    <rect x="470" y="56" width="418" height="44" fill="url(#scan-beam)" class="crt-beam-right" />
+  </g>
 
   <!-- 2x2 Metric Boxes -->
   <rect x="484" y="72" width="188" height="62" rx="4" fill="#031A0F" stroke="#16A34A" stroke-width="1.6" />
