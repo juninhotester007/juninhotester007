@@ -248,7 +248,7 @@
 
   <text x="486" y="42" class="mono" font-size="13.5" font-weight="700" fill="#00FF66" filter="url(#green-glow)">&gt; ATIVIDADE<tspan class="cursor">_</tspan></text>
   <circle cx="722" cy="38" r="3.5" fill="#00FF66" class="live-led" filter="url(#green-glow)" />
-  <text x="872" y="42" class="mono" font-size="10.5" fill="#86EFAC" text-anchor="end">24/12/2026 20:53 BRT</text>
+  <text x="872" y="42" class="mono" font-size="10.5" fill="#86EFAC" text-anchor="end">25/12/2026 01:34 BRT</text>
   <line x1="484" y1="54" x2="874" y2="54" stroke="#166534" stroke-width="1.2" />
 
   <!-- Varredura CRT contínua no painel direito -->
@@ -267,7 +267,7 @@
 
   <rect x="484" y="148" width="188" height="62" rx="4" fill="#031A0F" stroke="#16A34A" stroke-width="1.6" />
   <text x="498" y="168" class="mono" font-size="10.5" font-weight="700" fill="#86EFAC">SEQUÊNCIA</text>
-  <text x="498" y="198" class="stat-num" font-size="21" fill="#00FF66">5d <tspan font-size="13" fill="#86EFAC">(máx 27d)</tspan></text>
+  <text x="498" y="198" class="stat-num" font-size="21" fill="#00FF66">0d <tspan font-size="13" fill="#86EFAC">(máx 27d)</tspan></text>
 
   <rect x="686" y="148" width="188" height="62" rx="4" fill="#031A0F" stroke="#16A34A" stroke-width="1.6" />
   <text x="700" y="168" class="mono" font-size="10.5" font-weight="700" fill="#86EFAC">LINGUAGENS</text>
@@ -420,6 +420,7 @@
   <text x="847.5" y="296" class="mono warm-cell" font-size="13" fill="#22C55E" text-anchor="middle" style="animation-delay:1.59s;">▒</text>
   <text x="847.5" y="312" class="mono" font-size="13" fill="#15803D" text-anchor="middle">░</text>
   <text x="847.5" y="328" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
+  <text x="847.5" y="344" class="mono" font-size="13" fill="#14532D" text-anchor="middle">·</text>
   </g>
 
   <text x="486" y="394" class="mono" font-size="10" fill="#4ADE80" opacity="0.75">Intensidade: <tspan fill="#14532D">·</tspan> <tspan fill="#15803D">░</tspan> <tspan fill="#22C55E">▒</tspan> <tspan fill="#4ADE80">▓</tspan> <tspan fill="#00FF66">█</tspan></text>
